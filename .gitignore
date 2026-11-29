@@ -7,5 +7,6 @@ coverage/
 .env*
 !.env.example
 
-# Ignorar imagens de inspiração de terceiros ao publicar no GitHub público (Direitos de Autor)
+# Ignorar imagens de inspiração de terceiros e capturas temporárias ao publicar no GitHub público
 public/assets/aistudio/*.jpg
+public/assets/aistudio/*.png
