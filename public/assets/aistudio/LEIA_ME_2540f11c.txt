@@ -1,0 +1,23 @@
+======================================================================
+PASTA DE INSPIRAÇÕES — PEDAGOGO.AI
+======================================================================
+
+Guarda aqui imagens ou capturas de ecrã (Facebook, manuais, ideias de
+layouts, fichas ou ferramentas) que gostasses de replicar ou adaptar.
+
+Como usar com o Pedagogo.ai / Antigravity:
+1. Para analisar/clonar UMA ficha já hoje (sem guardar no PC):
+   - No Facebook: botão direito -> Copiar imagem (ou Win + Shift + S).
+   - No Pedagogo_1Ciclo.html -> separador "Importar Ficheiro / OCR":
+     prime Ctrl + V (ou clica em "Colar Imagem") e escolhe:
+     * "Adaptar Conteúdo (DUA)" -> cria versão melhorada com 3 níveis;
+     * "Só o Layout / Estrutura (Tema Novo)" -> ignora o texto original
+       (zero cópia) e aplica o layout ao tema que escolheres!
+     * "Auditar Ficha (IAVE)" -> verifica rigor IAVE, AE e A4.
+
+2. Para avaliar NOVOS layouts ou ferramentas com o Antigravity:
+   - Guarda aqui várias imagens (ou usa Win + Shift + S para Capturas).
+   - Depois pede ao assistente:
+     "Vê as imagens da pasta inspiracoes: diz-me o que é layout ou
+      ferramenta que ainda não temos e se vale a pena implementar."
+======================================================================

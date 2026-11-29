@@ -1,0 +1,6 @@
+{
+  "name": "Pedagogo.ai — Estúdio de Design 1.º Ciclo",
+  "description": "Laboratório interativo de design moderno, adaptação DUA, auditoria pedagógica IAVE e criação de fichas A4 para alunos até aos 10 anos.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
