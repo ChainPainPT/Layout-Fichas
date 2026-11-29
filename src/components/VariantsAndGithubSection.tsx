@@ -288,7 +288,93 @@ export const VariantsAndGithubSection: React.FC<VariantsAndGithubSectionProps> =
       );
     }
 
-    // Default visual schematic for Operations, Patterns, or Literacy
+    if (domainId === 'operacoes-calculo') {
+      if (variant.archetype === 'editorial') {
+        return (
+          <div className="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200 space-y-2 text-xs">
+            <div className="flex items-center justify-between font-bold text-amber-950 text-[11px]">
+              <span>Pirâmide Aditiva Autocontida + Grelha 5mm</span>
+              <span className="font-mono">tabular-nums</span>
+            </div>
+            <div className="flex flex-col items-center gap-1 py-1 bg-white rounded-lg border border-amber-200">
+              <div className="w-16 h-6 border-2 border-slate-900 rounded flex items-center justify-center font-mono font-bold text-xs bg-amber-50">
+                8 956
+              </div>
+              <div className="flex gap-1.5">
+                <div className="w-16 h-6 border-2 border-dashed border-slate-400 rounded flex items-center justify-center font-mono text-xs text-slate-400">
+                  ?
+                </div>
+                <div className="w-16 h-6 border-2 border-slate-900 rounded flex items-center justify-center font-mono font-bold text-xs bg-amber-50">
+                  4 653
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      }
+      if (variant.archetype === 'narrative') {
+        return (
+          <div className="p-3.5 rounded-xl bg-white border-2 border-slate-900 space-y-2 text-xs">
+            <div className="font-extrabold text-slate-900 text-[11px]">
+              BANDA DESENHADA ECO-PRINT · LOJA DE POÇÕES
+            </div>
+            <div className="flex items-center justify-between gap-2 bg-slate-50 border border-slate-900 rounded-lg p-2">
+              <span className="font-semibold text-slate-800">
+                3 Poções + <strong className="text-sm underline">5 Estrelas</strong> =
+              </span>
+              <span className="w-12 h-7 border-2 border-slate-900 bg-white rounded flex items-center justify-center font-mono font-bold">
+                8
+              </span>
+            </div>
+          </div>
+        );
+      }
+      return (
+        <div className="p-3.5 rounded-xl bg-slate-50 border-2 border-dashed border-slate-800 space-y-2 text-xs">
+          <div className="flex items-center justify-between font-bold text-slate-800 text-[11px]">
+            <span className="flex items-center gap-1">
+              <Scissors className="w-3.5 h-3.5" /> RODA-ALVO + ABAS DE CADERNO (LAPBOOK)
+            </span>
+            <span className="font-mono">Tabuada ×2</span>
+          </div>
+          <div className="grid grid-cols-3 gap-1.5 font-mono text-[11px] text-center">
+            <div className="border-2 border-slate-900 bg-white rounded py-1 font-bold">2 × 3 → [6]</div>
+            <div className="border-2 border-slate-900 bg-white rounded py-1 font-bold">2 × 4 → [8]</div>
+            <div className="border-2 border-dashed border-slate-700 bg-amber-50 rounded py-1 font-bold">
+              Aba Cola
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    if (domainId === 'padroes-comparacao') {
+      return (
+        <div
+          className={`p-3.5 rounded-xl space-y-2 text-xs ${
+            isEco
+              ? 'bg-white border-2 border-slate-900'
+              : variant.archetype === 'manipulative'
+              ? 'bg-slate-50 border-2 border-dashed border-slate-800'
+              : 'bg-sky-50/70 border border-sky-200'
+          }`}
+        >
+          <div className="flex items-center justify-between font-bold text-slate-900 text-[11px]">
+            <span>{variant.componentSchemaJson.componentType}</span>
+            <span className="font-mono">{variant.targetAge} anos</span>
+          </div>
+          <div className="flex items-center justify-center gap-2 py-1.5 bg-white rounded-lg border border-slate-300 font-mono font-bold text-sm">
+            <span className="px-2.5 py-1 border border-slate-800 rounded">7</span>
+            <span className="w-8 h-7 border-2 border-slate-900 rounded flex items-center justify-center bg-amber-50">
+              &gt;
+            </span>
+            <span className="px-2.5 py-1 border border-slate-800 rounded">3</span>
+          </div>
+        </div>
+      );
+    }
+
+    // Default visual schematic for Literacy / Consciência Silábica (Elkonin Boxes)
     return (
       <div
         className={`p-3.5 rounded-xl space-y-2 text-xs ${
@@ -300,15 +386,17 @@ export const VariantsAndGithubSection: React.FC<VariantsAndGithubSectionProps> =
         }`}
       >
         <div className="flex items-center justify-between font-bold text-slate-900 text-[11px]">
-          <span>Esquema Estrutural · {variant.componentSchemaJson.componentType}</span>
+          <span>Caixas de Elkonin · {variant.componentSchemaJson.componentType}</span>
           <span className="font-mono">{variant.targetAge} anos</span>
         </div>
-        <p className="text-xs text-slate-700 font-medium leading-snug">
-          &ldquo;{variant.promptInstruction}&rdquo;
-        </p>
+        <div className="grid grid-cols-3 gap-1.5 font-mono text-xs font-bold text-center py-1">
+          <div className="border-2 border-slate-900 bg-white rounded py-1.5">CA</div>
+          <div className="border-2 border-dashed border-slate-900 bg-amber-50 rounded py-1.5">__</div>
+          <div className="border-2 border-slate-900 bg-white rounded py-1.5">LO</div>
+        </div>
         <div className="flex items-center justify-between text-[11px] font-mono text-slate-500 pt-1 border-t border-slate-200/80">
           <span>Grid: {variant.componentSchemaJson.layoutGrid}</span>
-          <span> Output: {variant.componentSchemaJson.studentResponseType}</span>
+          <span>Output: {variant.componentSchemaJson.studentResponseType}</span>
         </div>
       </div>
     );
@@ -481,19 +569,9 @@ export const VariantsAndGithubSection: React.FC<VariantsAndGithubSectionProps> =
                   </h3>
                 </div>
 
-                {/* Real Reference Thumbnail + Live Schematic Mock */}
-                <div className="grid grid-cols-12 gap-3 items-center">
-                  <div className="col-span-4 aspect-[3/4] rounded-lg border border-slate-200 bg-slate-50 overflow-hidden">
-                    <img
-                      src={variant.referenceImageUrl}
-                      alt={variant.exerciseTitle}
-                      referrerPolicy="no-referrer"
-                      className="w-full h-full object-contain bg-white p-1"
-                    />
-                  </div>
-                  <div className="col-span-8">
-                    {renderVisualPreviewMock(variant, activeDomain.domainId)}
-                  </div>
+                {/* 100% Vector Schematic Mock (Copyright-Safe SVG/Tailwind) */}
+                <div>
+                  {renderVisualPreviewMock(variant, activeDomain.domainId)}
                 </div>
 
                 {/* Detailed Breakdown: Visual Structure, Pedagogical Rationale, Implementation */}

@@ -55,7 +55,7 @@ export const EXERCISE_VARIANT_DOMAINS: ExerciseDomainVariants[] = [
         targetAge: '9-10',
         recommendedDua: '2-regular',
         printMode: 'editorial-color',
-        referenceImageUrl: '/assets/aistudio/926563580_1730752131985773_3272390577999231162_n_b715e296.jpg',
+        referenceImageUrl: 'svg-blueprint://vector-primitive',
         exerciseTitle: 'A Corrida Atlética & Duração de Viagens',
         promptInstruction:
           'Observa a hora de partida e de chegada de cada corredor nos relógios analógicos. Calcula quanto durou o percurso em horas e minutos e converte tudo para minutos na grelha.',
@@ -84,7 +84,7 @@ export const EXERCISE_VARIANT_DOMAINS: ExerciseDomainVariants[] = [
         targetAge: '6-7',
         recommendedDua: '1-apoio',
         printMode: 'eco-lineart',
-        referenceImageUrl: '/assets/aistudio/921852200_1624804885363786_1151266343382664083_n_bcc70253.jpg',
+        referenceImageUrl: 'svg-blueprint://vector-primitive',
         exerciseTitle: 'Missão Espacial: O Cronómetro da Sofia e do Astronauta',
         promptInstruction:
           'A Sofia começou os trabalhos às 4:30 e demorou 45 minutos em Matemática. Ajuda o relógio sorridente a descobrir a que horas terminou e pinta o astronauta!',
@@ -113,7 +113,7 @@ export const EXERCISE_VARIANT_DOMAINS: ExerciseDomainVariants[] = [
         targetAge: '8-9',
         recommendedDua: '2-regular',
         printMode: 'editorial-color',
-        referenceImageUrl: '/assets/aistudio/933676728_1806921830609456_3745044164057426478_n_4bf114a4.jpg',
+        referenceImageUrl: 'svg-blueprint://vector-primitive',
         exerciseTitle: 'Memorama do Tempo: Emparelha Conceito e Duração',
         promptInstruction:
           'Recorta os 16 cartões pela linha tracejada exterior. Joga a pares virando dois cartões de cada vez para formar pares (ex: Lustro = 5 anos) e cola os pares no teu caderno.',
@@ -149,7 +149,7 @@ export const EXERCISE_VARIANT_DOMAINS: ExerciseDomainVariants[] = [
         targetAge: '8-9',
         recommendedDua: '2-regular',
         printMode: 'editorial-color',
-        referenceImageUrl: '/assets/aistudio/931825513_4631942787074200_1800361973278827170_n_9bcfc6ef.jpg',
+        referenceImageUrl: 'svg-blueprint://vector-primitive',
         exerciseTitle: 'Oficina de Prismas: Base, Faces, Arestas e Vértices',
         promptInstruction:
           'Observa cada caixa geométrica na tabela. Identifica o polígono da base (destacado a cor) e regista o número exato de faces, arestas e vértices.',
@@ -177,7 +177,7 @@ export const EXERCISE_VARIANT_DOMAINS: ExerciseDomainVariants[] = [
         targetAge: '8-9',
         recommendedDua: '1-apoio',
         printMode: 'editorial-color',
-        referenceImageUrl: '/assets/aistudio/930679428_907068322495258_848328744786261443_n_03ebe50b.jpg',
+        referenceImageUrl: 'svg-blueprint://vector-primitive',
         exerciseTitle: 'O Enigma das Caixas e do Dado Mágico',
         promptInstruction:
           'Nem todos os moldes fecham um cubo perfeito! Marca com um visto (✓) apenas as planificações que funcionam e descobre os números escondidos nas faces opostas do dado (sabendo que somam sempre 7).',
@@ -205,7 +205,7 @@ export const EXERCISE_VARIANT_DOMAINS: ExerciseDomainVariants[] = [
         targetAge: '6-7',
         recommendedDua: '1-apoio',
         printMode: 'eco-lineart',
-        referenceImageUrl: '/assets/aistudio/929542534_1922430888743129_4643850848822425737_n_24a22c9e.jpg',
+        referenceImageUrl: 'svg-blueprint://vector-primitive',
         exerciseTitle: 'Constrói a Grande Pirâmide & o Cubo A-B-C-D-E-F',
         promptInstruction:
           'Pinta os rostos mágicos nas faces triangulares da pirâmide, recorta pelo contorno tracejado exterior, dobra pelas linhas contínuas e cola as abas para ergueres o teu sólido 3D!',
@@ -242,7 +242,7 @@ export const EXERCISE_VARIANT_DOMAINS: ExerciseDomainVariants[] = [
         targetAge: '9-10',
         recommendedDua: '3-desafio',
         printMode: 'editorial-color',
-        referenceImageUrl: '/assets/aistudio/935788431_1833473774554641_5893157837811196279_n_df54851b.jpg',
+        referenceImageUrl: 'svg-blueprint://vector-primitive',
         exerciseTitle: 'Pirâmides Aditivas, Rodas-Alvo e Detetive de Operações',
         promptInstruction:
           'Completa cada pirâmide sabendo que o bloco superior é a soma dos dois blocos abaixo. Depois, verifica se as contas do Hugo estão certas usando a operação inversa!',
@@ -271,7 +271,7 @@ export const EXERCISE_VARIANT_DOMAINS: ExerciseDomainVariants[] = [
         targetAge: '6-7',
         recommendedDua: '1-apoio',
         printMode: 'eco-lineart',
-        referenceImageUrl: '/assets/aistudio/911108718_2150213195825574_693596062653507951_n_c747ac7f.jpg',
+        referenceImageUrl: 'svg-blueprint://vector-primitive',
         exerciseTitle: 'A Loja de Curiosidades Mágicas de Barnaby',
         promptInstruction:
           'O mago Barnaby tem 3 poções azuis na bancada e prepara mais 2 poções. Conta os frascos desenhados, pinta-os e escreve quantas poções tem no total!',
@@ -299,7 +299,7 @@ export const EXERCISE_VARIANT_DOMAINS: ExerciseDomainVariants[] = [
         targetAge: '8-9',
         recommendedDua: '2-regular',
         printMode: 'editorial-color',
-        referenceImageUrl: '/assets/aistudio/888161881_2618841938564493_6052395388913603643_n_f1d20692.jpg',
+        referenceImageUrl: 'svg-blueprint://vector-primitive',
         exerciseTitle: 'Caderno Interativo da Tabuada do 2 & Cilindro Rotativo',
         promptInstruction:
           'Cola a aba lateral da tira de multiplicações (1×2 até 10×2) no teu caderno quadriculado. Levanta cada janela para escreveres o resultado por baixo e gira a roda do sapo!',
@@ -336,7 +336,7 @@ export const EXERCISE_VARIANT_DOMAINS: ExerciseDomainVariants[] = [
         targetAge: '9-10',
         recommendedDua: '2-regular',
         printMode: 'editorial-color',
-        referenceImageUrl: '/assets/aistudio/934407015_1158518153323579_8585994572129099601_n_e286434f.jpg',
+        referenceImageUrl: 'svg-blueprint://vector-primitive',
         exerciseTitle: 'Visitantes da Feira: Ordenação, Reta Numérica e Tômbola',
         promptInstruction:
           'Ordena o número de visitantes de cada dia do maior para o menor, localiza os pontos A, B, C e D na reta graduada e usa os 5 cartões da tômbola (3, 8, 0, 5, 6) para formar o maior e o menor número possível.',
@@ -364,7 +364,7 @@ export const EXERCISE_VARIANT_DOMAINS: ExerciseDomainVariants[] = [
         targetAge: '6-7',
         recommendedDua: '1-apoio',
         printMode: 'eco-lineart',
-        referenceImageUrl: '/assets/aistudio/932420454_1632108202275295_2906537333829559421_n_ff6f285b.jpg',
+        referenceImageUrl: 'svg-blueprint://vector-primitive',
         exerciseTitle: 'A Boca do Jacaré (> < =) & Detetive de Padrões',
         promptInstruction:
           'Lembra-te que a boca do jacaré come sempre o conjunto maior! Conta os objetos de cada lado, anota o número nos quadrados das pontas e desenha o sinal correto (> , < ou =) ao centro.',
@@ -392,7 +392,7 @@ export const EXERCISE_VARIANT_DOMAINS: ExerciseDomainVariants[] = [
         targetAge: '6-7',
         recommendedDua: '1-apoio',
         printMode: 'eco-lineart',
-        referenceImageUrl: '/assets/aistudio/924625611_29525318260397978_1192123368337316435_n_4fbe9214.jpg',
+        referenceImageUrl: 'svg-blueprint://vector-primitive',
         exerciseTitle: 'Memorama Mágico: Frascos de Números e Coleções de Estrelas',
         promptInstruction:
           'Recorta as 18 tiras verticais pelo tracejado. Mistura-as na mesa e encontra o par que une cada frasco numerado (1 a 9) ao chapéu com a quantidade certa de estrelas!',
@@ -429,7 +429,7 @@ export const EXERCISE_VARIANT_DOMAINS: ExerciseDomainVariants[] = [
         targetAge: '6-7',
         recommendedDua: '1-apoio',
         printMode: 'editorial-color',
-        referenceImageUrl: '/assets/aistudio/909510628_1691360435826229_4950149780627301703_n_4028c9e6.jpg',
+        referenceImageUrl: 'svg-blueprint://vector-primitive',
         exerciseTitle: 'Histórias Familiares: Lê, Rodeia e Escreve na Pauta',
         promptInstruction:
           'Lê as três palavras ao lado de cada ilustração familiar e rodeia aquela que corresponde à imagem. No final, escolhe duas palavras e escreve uma frase para cada uma nas linhas guiadas.',
@@ -458,7 +458,7 @@ export const EXERCISE_VARIANT_DOMAINS: ExerciseDomainVariants[] = [
         targetAge: '6-7',
         recommendedDua: '1-apoio',
         printMode: 'eco-lineart',
-        referenceImageUrl: '/assets/aistudio/929317523_1632108532275262_714996023236552199_n_26dc1daf.jpg',
+        referenceImageUrl: 'svg-blueprint://vector-primitive',
         exerciseTitle: 'Palavras e Mais Palavras! Escreve e Pinta',
         promptInstruction:
           'Observa cada desenho na grelha, escreve o seu nome na caixa arredondada com o lápis e pinta as figuras com as tuas cores favoritas.',
@@ -486,7 +486,7 @@ export const EXERCISE_VARIANT_DOMAINS: ExerciseDomainVariants[] = [
         targetAge: '6-7',
         recommendedDua: '2-regular',
         printMode: 'editorial-color',
-        referenceImageUrl: '/assets/aistudio/932542360_2114305752542842_1174213334473723241_n_b3442f7f.jpg',
+        referenceImageUrl: 'svg-blueprint://vector-primitive',
         exerciseTitle: 'Ofícios, Heróis sem Capa & Pulseiras de Missão',
         promptInstruction:
           'Usa as letras do teu Alfabeto Móvel sobre a mesa para descobrir a sílaba que falta em cada profissão (ex: pro_ _ _mador). Depois, recorta a tua pulseira de guardião e partilha uma história de entreajuda!',
