@@ -37,6 +37,8 @@ export default function App() {
 
   // Interactive Worksheet Builder & Audit state
   const [config, setConfig] = useState<WorksheetConfig>(INSPIRATION_ASSETS[0].presetConfig);
+  const [grade1CleanMode, setGrade1CleanMode] = useState<boolean>(true);
+  const [showTeacherKeyPage, setShowTeacherKeyPage] = useState<boolean>(true);
 
   // Active Guide Age Tab
   const [guideAgeTab, setGuideAgeTab] = useState<AgeBracket>('6-7');
@@ -871,6 +873,24 @@ export default function App() {
                       className="w-4 h-4 accent-sky-700 rounded cursor-pointer"
                     />
                   </label>
+                  <label className="flex items-center justify-between text-xs font-semibold text-slate-900 cursor-pointer pt-1 border-t border-slate-100">
+                    <span>Modo .grade-1-clean + Primitivos SVG P&amp;B-Safe (MAB, Moldura 10, Elkonin)</span>
+                    <input
+                      type="checkbox"
+                      checked={grade1CleanMode}
+                      onChange={(e) => setGrade1CleanMode(e.target.checked)}
+                      className="w-4 h-4 accent-sky-700 rounded cursor-pointer"
+                    />
+                  </label>
+                  <label className="flex items-center justify-between text-xs font-semibold text-slate-900 cursor-pointer">
+                    <span>Página 2: Folha do Professor / Chave de Correção (break-before: page)</span>
+                    <input
+                      type="checkbox"
+                      checked={showTeacherKeyPage}
+                      onChange={(e) => setShowTeacherKeyPage(e.target.checked)}
+                      className="w-4 h-4 accent-sky-700 rounded cursor-pointer"
+                    />
+                  </label>
                 </div>
 
                 {/* Adapt Structure to New Theme (Pedagogo.ai workflow from LEIA_ME.txt) */}
@@ -1009,6 +1029,8 @@ export default function App() {
                 customInfoCapsule={customContent?.infoCapsuleText}
                 customObjective={customContent?.learningObjective}
                 customExercises={customContent?.exercises}
+                grade1CleanMode={grade1CleanMode}
+                showTeacherKeyPage={showTeacherKeyPage}
               />
             </div>
           </div>

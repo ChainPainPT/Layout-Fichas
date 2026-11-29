@@ -6,3 +6,6 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# Ignorar imagens de inspiração de terceiros ao publicar no GitHub público (Direitos de Autor)
+public/assets/aistudio/*.jpg

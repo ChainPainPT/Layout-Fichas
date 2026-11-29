@@ -19,13 +19,17 @@ interface A4WorksheetPreviewProps {
   customInfoCapsule?: string;
   customObjective?: string;
   customExercises?: GeneratedExercise[];
+  grade1CleanMode?: boolean;
+  showTeacherKeyPage?: boolean;
 }
 
 export const A4WorksheetPreview: React.FC<A4WorksheetPreviewProps> = ({
   config,
   customInfoCapsule,
   customObjective,
-  customExercises
+  customExercises,
+  grade1CleanMode = false,
+  showTeacherKeyPage = true
 }) => {
   const isEco = config.colorMode === 'eco-lineart';
   const rules = AGE_DESIGN_RULES[config.ageBracket];
@@ -400,10 +404,14 @@ export const A4WorksheetPreview: React.FC<A4WorksheetPreviewProps> = ({
                     />
                   )}
 
-                  {/* Explicit Answer Box with Unit */}
+                  {/* Explicit Answer Box with Unit (calibrated to >=12mm height in .grade-1-clean) */}
                   <div className="flex items-center justify-end gap-2 pt-1">
                     <span className="text-xs font-semibold text-slate-700">Resposta:</span>
-                    <div className="w-44 h-8 border-2 border-slate-400 rounded-lg bg-white px-2 flex items-center justify-between">
+                    <div
+                      className={`w-48 ${
+                        grade1CleanMode ? 'h-11 border-slate-900' : 'h-8 border-slate-400'
+                      } border-2 rounded-lg bg-white px-2.5 flex items-center justify-between`}
+                    >
                       <span className="text-xs font-mono text-slate-400">
                         {config.duaLevel === '1-apoio' ? ex.expectedAnswer : ''}
                       </span>
@@ -415,9 +423,74 @@ export const A4WorksheetPreview: React.FC<A4WorksheetPreviewProps> = ({
           ))}
         </div>
 
+        {/* Grade 1 Clean Mode: P&B-Safe SVG Primitives Strip (Moldura do 10, MAB, Caixas de Elkonin, Reta Numérica) */}
+        {grade1CleanMode && (
+          <div className="border-2 border-slate-900 rounded-xl p-4 bg-white space-y-3 break-inside-avoid">
+            <div className="flex items-center justify-between text-xs font-bold text-slate-900 border-b border-slate-200 pb-2">
+              <span>PRIMITIVOS SVG P&B-SAFE (.grade-1-clean · 45% Espaço Branco · Zero Mancha em Fotocopiadora)</span>
+              <span className="font-mono text-[11px] text-slate-600">stroke: #0F172A · 1.75pt</span>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-1">
+              {/* 1. Moldura do 10 (Ten Frame) */}
+              <div className="border border-slate-300 rounded-lg p-2.5 text-center space-y-1.5">
+                <div className="text-[11px] font-bold text-slate-800">Moldura do 10 (&lt;TenFrame /&gt;)</div>
+                <svg className="w-full h-14 mx-auto" viewBox="0 0 200 80">
+                  <rect x="10" y="8" width="180" height="64" fill="white" stroke="#0f172a" strokeWidth="2.5" />
+                  <line x1="10" y1="40" x2="190" y2="40" stroke="#0f172a" strokeWidth="2" />
+                  {[46, 82, 118, 154].map((x) => (
+                    <line key={x} x1={x} y1="8" x2={x} y2="72" stroke="#0f172a" strokeWidth="2" />
+                  ))}
+                  {[28, 64, 100, 136, 172].map((cx) => (
+                    <circle key={`top-${cx}`} cx={cx} cy="24" r="9" fill="#0f172a" />
+                  ))}
+                  {[28, 64].map((cx) => (
+                    <circle key={`bot-${cx}`} cx={cx} cy="56" r="9" fill="white" stroke="#0f172a" strokeWidth="2.5" />
+                  ))}
+                </svg>
+                <div className="text-[10px] font-mono text-slate-600">5 + 2 = 7 (faltam 3 para 10)</div>
+              </div>
+
+              {/* 2. Material Multibásico MAB */}
+              <div className="border border-slate-300 rounded-lg p-2.5 text-center space-y-1.5">
+                <div className="text-[11px] font-bold text-slate-800">Blocos MAB (&lt;MabBlocks /&gt;)</div>
+                <svg className="w-full h-14 mx-auto" viewBox="0 0 200 80">
+                  {/* Centena (Placa 100) */}
+                  <rect x="14" y="12" width="52" height="52" fill="white" stroke="#0f172a" strokeWidth="2.5" />
+                  <line x1="31" y1="12" x2="31" y2="64" stroke="#0f172a" strokeWidth="1.2" />
+                  <line x1="48" y1="12" x2="48" y2="64" stroke="#0f172a" strokeWidth="1.2" />
+                  <line x1="14" y1="29" x2="66" y2="29" stroke="#0f172a" strokeWidth="1.2" />
+                  <line x1="14" y1="46" x2="66" y2="46" stroke="#0f172a" strokeWidth="1.2" />
+                  {/* Dezenas (2 Barras) */}
+                  <rect x="82" y="12" width="14" height="52" fill="white" stroke="#0f172a" strokeWidth="2.5" />
+                  <rect x="102" y="12" width="14" height="52" fill="white" stroke="#0f172a" strokeWidth="2.5" />
+                  {/* Unidades (3 Cubos) */}
+                  <rect x="132" y="50" width="14" height="14" fill="white" stroke="#0f172a" strokeWidth="2.5" />
+                  <rect x="152" y="50" width="14" height="14" fill="white" stroke="#0f172a" strokeWidth="2.5" />
+                  <rect x="172" y="50" width="14" height="14" fill="white" stroke="#0f172a" strokeWidth="2.5" />
+                </svg>
+                <div className="text-[10px] font-mono text-slate-600">1C + 2D + 3U = 123</div>
+              </div>
+
+              {/* 3. Caixas de Elkonin + Reta */}
+              <div className="border border-slate-300 rounded-lg p-2.5 text-center space-y-1.5">
+                <div className="text-[11px] font-bold text-slate-800">Caixas de Elkonin (&lt;ElkoninBoxes /&gt;)</div>
+                <svg className="w-full h-14 mx-auto" viewBox="0 0 200 80">
+                  {[16, 58, 100, 142].map((x, i) => (
+                    <g key={x}>
+                      <rect x={x} y="12" width="38" height="36" fill="white" stroke="#0f172a" strokeWidth="2.5" />
+                      <circle cx={x + 19} cy="62" r="6" fill={i % 2 === 0 ? '#0f172a' : 'white'} stroke="#0f172a" strokeWidth="2" />
+                    </g>
+                  ))}
+                </svg>
+                <div className="text-[10px] font-mono text-slate-600">Segmentação Fonémica / Silábica</div>
+              </div>
+            </div>
+          </div>
+        )}
+
         {/* Optional Cut & Fold Manipulative Zone */}
         {(config.includeCutFoldGuides || config.archetype === 'manipulative') && (
-          <div className="border-2 border-dashed border-slate-700 rounded-xl p-4 bg-slate-50/60 relative">
+          <div className="border-2 border-dashed border-slate-700 rounded-xl p-4 bg-slate-50/60 relative break-inside-avoid">
             <div className="flex items-center justify-between text-xs font-bold text-slate-800 mb-3">
               <span className="flex items-center gap-1.5">
                 <Scissors className="w-4 h-4" />
@@ -482,11 +555,86 @@ export const A4WorksheetPreview: React.FC<A4WorksheetPreviewProps> = ({
         <div className="flex items-center justify-between text-[11px] text-slate-500">
           <span className="flex items-center gap-1.5">
             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-            Design validado para 1.º Ciclo ({rules.schoolYears}) · Pedagogo.ai
+            Design validado para 1.º Ciclo ({rules.schoolYears}) · {grade1CleanMode ? 'Modo .grade-1-clean ativo' : 'Pedagogo.ai'}
           </span>
-          <span className="font-mono font-bold text-slate-700 tabular-nums">Pág. 1 / 1</span>
+          <span className="font-mono font-bold text-slate-700 tabular-nums">
+            Pág. 1 / {showTeacherKeyPage ? '2 (Aluno)' : '1'}
+          </span>
         </div>
       </div>
+
+      {/* PAGE 2: FOLHA DO PROFESSOR / CHAVE DE CORREÇÃO & CRITÉRIOS DUA */}
+      {showTeacherKeyPage && (
+        <div
+          data-testid="teacher-key-page-2"
+          className="mt-8 pt-6 border-t-2 border-dashed border-slate-400 space-y-4 break-before-page"
+        >
+          <div className="flex items-center justify-between bg-slate-900 text-white rounded-xl px-4 py-3">
+            <div>
+              <div className="text-[11px] font-mono uppercase tracking-wider text-slate-300">
+                PÁGINA 2 · RESERVADO AO DOCENTE (break-before: page)
+              </div>
+              <h3 className="text-base font-bold">
+                Chave de Correção, Cotações & Critérios de Diferenciação DUA
+              </h3>
+            </div>
+            <span className="font-mono text-xs bg-slate-800 px-2.5 py-1 rounded border border-slate-700 tabular-nums">
+              Pág. 2 / 2 (Professor)
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div className="p-3 rounded-lg bg-slate-50 border border-slate-200">
+              <div className="font-bold text-slate-900">Aprendizagens Essenciais (AE)</div>
+              <p className="text-slate-600 mt-0.5">{objectiveText}</p>
+            </div>
+            <div className="p-3 rounded-lg bg-slate-50 border border-slate-200">
+              <div className="font-bold text-slate-900">Adaptação DUA Aplicada</div>
+              <p className="text-slate-600 mt-0.5">
+                {config.duaLevel === '1-apoio'
+                  ? 'Nível 1 (Apoio): Pistas pré-preenchidas, dupla codificação pictórica e decomposição passo a passo.'
+                  : config.duaLevel === '2-regular'
+                  ? 'Nível 2 (Regular): Prática estruturada com cápsula informativa e grelha de cálculo 5mm.'
+                  : 'Nível 3 (Desafio): Problemas multi-etapa e verificação obrigatória pela operação inversa.'}
+              </p>
+            </div>
+            <div className="p-3 rounded-lg bg-slate-50 border border-slate-200">
+              <div className="font-bold text-slate-900">Contrato de Impressão</div>
+              <p className="text-slate-600 mt-0.5 font-mono text-[11px]">
+                {config.colorMode === 'eco-lineart' ? 'Eco-Print P&B (#0F172A)' : 'Editorial Cor'} ·{' '}
+                {grade1CleanMode ? '.grade-1-clean (45% branco)' : `${config.fontSizePt}pt`}
+              </p>
+            </div>
+          </div>
+
+          <div className="rounded-xl border border-slate-300 overflow-hidden text-xs">
+            <div className="grid grid-cols-12 bg-slate-100 border-b border-slate-300 px-3 py-2 font-bold text-slate-900">
+              <div className="col-span-2">Item</div>
+              <div className="col-span-4">Solução / Chave Exata</div>
+              <div className="col-span-4">Critério & Erro Frequente a Vigiar</div>
+              <div className="col-span-2 text-right">Cotação</div>
+            </div>
+            <div className="divide-y divide-slate-200 bg-white">
+              {activeExercises.map((ex, idx) => (
+                <div key={ex.number} className="grid grid-cols-12 px-3 py-2.5 items-center">
+                  <div className="col-span-2 font-mono font-bold text-slate-900">
+                    Exercício {idx + 1}
+                  </div>
+                  <div className="col-span-4 font-mono font-semibold text-emerald-800">
+                    {ex.expectedAnswer}
+                  </div>
+                  <div className="col-span-4 text-slate-600 pr-2">
+                    Valorizar o registo na grelha 5mm; verificar transporte de unidades/dezenas.
+                  </div>
+                  <div className="col-span-2 text-right font-mono font-bold text-slate-800 tabular-nums">
+                    {Math.round(100 / activeExercises.length)} pts
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

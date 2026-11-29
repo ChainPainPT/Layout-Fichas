@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LayoutFichasWorksheetContract",
+  "description": "Contrato JSON estrito entre o motor de IA (@google/genai), os Primitivos SVG P&B-Safe e o renderizador A4 de Folha Dupla (Aluno + Professor).",
+  "type": "object",
+  "required": [
+    "worksheetId",
+    "ageBracket",
+    "archetype",
+    "grade1CleanMode",
+    "colorMode",
+    "studentPage",
+    "teacherKeyPage"
+  ],
+  "properties": {
+    "worksheetId": {
+      "type": "string",
+      "description": "Identificador único da ficha pedagógica."
+    },
+    "ageBracket": {
+      "type": "string",
+      "enum": ["6-7", "8-9", "9-10"],
+      "description": "Faixa etária alvo no 1.º Ciclo do Ensino Básico."
+    },
+    "archetype": {
+      "type": "string",
+      "enum": ["editorial", "narrative", "manipulative"],
+      "description": "Arquétipo visual da ficha A4."
+    },
+    "grade1CleanMode": {
+      "type": "boolean",
+      "description": "Ativa o modo .grade-1-clean (40-50% espaço em branco, fonte >= 16pt, caixas >= 12mm)."
+    },
+    "colorMode": {
+      "type": "string",
+      "enum": ["eco-lineart", "editorial-color"],
+      "description": "Modo Eco-Print P&B (#0F172A sobre #FFFFFF) ou Editorial Cor."
+    },
+    "studentPage": {
+      "type": "object",
+      "required": ["title", "subject", "duaLevel", "exercises"],
+      "properties": {
+        "title": { "type": "string" },
+        "subject": {
+          "type": "string",
+          "enum": ["Matemática", "Português", "Estudo do Meio"]
+        },
+        "duaLevel": {
+          "type": "string",
+          "enum": ["1-apoio", "2-regular", "3-desafio"]
+        },
+        "infoCapsule": {
+          "type": "string",
+          "description": "Regra curta + 1 exemplo resolvido no topo da página."
+        },
+        "exercises": {
+          "type": "array",
+          "maxItems": 6,
+          "items": {
+            "type": "object",
+            "required": ["number", "actionIcon", "promptText", "svgPrimitive"],
+            "properties": {
+              "number": { "type": "integer", "minimum": 1, "maximum": 6 },
+              "actionIcon": {
+                "type": "string",
+                "enum": ["observe", "calculate", "write", "cut-fold", "match"]
+              },
+              "promptText": { "type": "string" },
+              "svgPrimitive": {
+                "type": "object",
+                "required": ["type", "props"],
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "TenFrame",
+                      "MabBlocks",
+                      "ElkoninBoxes",
+                      "NumberLine",
+                      "AnalogClock",
+                      "NumberPyramid",
+                      "CubeNet3D",
+                      "FractionBar",
+                      "Grid5mm",
+                      "CalligraphyRule"
+                    ]
+                  },
+                  "props": {
+                    "type": "object",
+                    "description": "Propriedades paramétricas do componente vetorial P&B-Safe."
+                  }
+                }
+              },
+              "answerBoxHeightMm": {
+                "type": "number",
+                "minimum": 8,
+                "default": 12
+              }
+            }
+          }
+        }
+      }
+    },
+    "teacherKeyPage": {
+      "type": "object",
+      "required": ["essentialLearningsCode", "solutions", "duaDifferentiationNotes"],
+      "properties": {
+        "essentialLearningsCode": {
+          "type": "string",
+          "description": "Descritor oficial das Aprendizagens Essenciais (AE) / IAVE."
+        },
+        "solutions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["exerciseNumber", "expectedAnswer", "scoringPoints", "commonMistakeAlert"],
+            "properties": {
+              "exerciseNumber": { "type": "integer" },
+              "expectedAnswer": { "type": "string" },
+              "scoringPoints": { "type": "number" },
+              "commonMistakeAlert": { "type": "string" }
+            }
+          }
+        },
+        "duaDifferentiationNotes": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
