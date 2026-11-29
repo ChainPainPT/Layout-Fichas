@@ -26,8 +26,105 @@ import {
   Eye,
   RotateCcw,
   Sparkles,
-  ArrowUpRight
+  ArrowUpRight,
+  Scissors
 } from 'lucide-react';
+
+function renderAssetVectorBlueprint(asset: InspirationAsset) {
+  const isEco = asset.presetConfig.colorMode === 'eco-lineart';
+  const headerClass = isEco
+    ? 'bg-white text-slate-900 border-2 border-slate-900'
+    : asset.subject === 'Matemática'
+    ? 'bg-amber-600 text-white'
+    : asset.subject === 'Português'
+    ? 'bg-sky-700 text-white'
+    : 'bg-emerald-700 text-white';
+
+  return (
+    <div className="w-full h-full bg-white p-3.5 flex flex-col justify-between text-[11px] select-none">
+      {/* Mini A4 Top Header */}
+      <div className={`rounded-lg px-2.5 py-1.5 flex items-center justify-between ${headerClass}`}>
+        <span className="font-bold truncate">{asset.presetConfig.title}</span>
+        <span className="font-mono text-[10px] opacity-90 shrink-0 ml-2">
+          {asset.ageBracket}a · {isEco ? 'P&B-Safe' : 'Editorial'}
+        </span>
+      </div>
+
+      {/* Central SVG Primitive Schematic */}
+      <div className="my-2 flex-1 flex flex-col justify-center">
+        {asset.archetype === 'editorial' && (
+          <div className="space-y-2">
+            <div className="border border-dashed border-amber-500 bg-amber-50/50 rounded px-2 py-1 text-[10px] text-slate-700">
+              <strong>Cápsula:</strong> {asset.mechanicTag}
+            </div>
+            <div className="grid grid-cols-3 gap-2 items-center">
+              <div className="border border-slate-300 rounded p-1.5 text-center bg-slate-50">
+                <svg className="w-10 h-10 mx-auto" viewBox="0 0 100 100">
+                  <circle cx="50" cy="50" r="42" fill="white" stroke="#0f172a" strokeWidth="5" />
+                  <line x1="50" y1="50" x2="50" y2="22" stroke="#0f172a" strokeWidth="5" strokeLinecap="round" />
+                  <line x1="50" y1="50" x2="74" y2="50" stroke="#d97706" strokeWidth="4" strokeLinecap="round" />
+                </svg>
+              </div>
+              <div
+                className="col-span-2 h-12 rounded border border-slate-300"
+                style={{
+                  backgroundImage:
+                    'linear-gradient(to right, #e2e8f0 1px, transparent 1px), linear-gradient(to bottom, #e2e8f0 1px, transparent 1px)',
+                  backgroundSize: '10px 10px'
+                }}
+              />
+            </div>
+          </div>
+        )}
+
+        {asset.archetype === 'narrative' && (
+          <div className="border-2 border-slate-900 rounded-lg p-2 space-y-2 bg-white">
+            <div className="flex items-center justify-between text-[10px] font-bold text-slate-900">
+              <span>TRAÇO ECO-PRINT P&amp;B (#0F172A)</span>
+              <span className="font-mono">Moldura 10 / Pictogramas</span>
+            </div>
+            <svg className="w-full h-12" viewBox="0 0 220 60">
+              <rect x="6" y="6" width="120" height="48" fill="white" stroke="#0f172a" strokeWidth="2.5" />
+              <line x1="6" y1="30" x2="126" y2="30" stroke="#0f172a" strokeWidth="2" />
+              {[30, 54, 78, 102].map((x) => (
+                <line key={x} x1={x} y1="6" x2={x} y2="54" stroke="#0f172a" strokeWidth="2" />
+              ))}
+              {[18, 42, 66, 90, 114].map((cx) => (
+                <circle key={cx} cx={cx} cy="18" r="6" fill="#0f172a" />
+              ))}
+              <text x="140" y="36" className="font-mono font-bold" fontSize="14" fill="#0f172a">
+                5 + __ = 10
+              </text>
+            </svg>
+          </div>
+        )}
+
+        {asset.archetype === 'manipulative' && (
+          <div className="border-2 border-dashed border-slate-800 rounded-lg p-2 bg-slate-50/70 space-y-1.5">
+            <div className="flex items-center justify-between text-[10px] font-bold text-slate-800">
+              <span className="flex items-center gap-1">
+                <Scissors className="w-3 h-3" /> Recorte &amp; Dobragem 3D
+              </span>
+              <span className="font-mono">stroke-dasharray</span>
+            </div>
+            <div className="grid grid-cols-4 gap-1.5 text-center font-mono text-[10px]">
+              <div className="border-2 border-slate-900 rounded py-1.5 bg-white font-bold">Face A</div>
+              <div className="border-2 border-slate-900 rounded py-1.5 bg-white font-bold">Face B</div>
+              <div className="border-2 border-dashed border-slate-700 rounded py-1.5 bg-amber-50 font-bold">Aba 1</div>
+              <div className="border-2 border-dashed border-slate-700 rounded py-1.5 bg-amber-50 font-bold">Aba 2</div>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Mini Footer Strip */}
+      <div className="flex items-center justify-between text-[10px] text-slate-500 border-t border-slate-200 pt-1.5 font-mono">
+        <span>Template Vetorial SVG (CC-BY-4.0)</span>
+        <span>{asset.presetConfig.fontSizePt}pt · A4</span>
+      </div>
+    </div>
+  );
+}
 
 export default function App() {
   // Active inspiration filter state
@@ -301,12 +398,7 @@ export default function App() {
                 <span>{selectedAsset.subtitle}</span>
               </div>
               <div className="relative rounded-xl overflow-hidden border border-slate-200 bg-slate-100 aspect-[4/3]">
-                <img
-                  src={selectedAsset.imageUrl}
-                  alt={selectedAsset.title}
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-contain bg-white"
-                />
+                {renderAssetVectorBlueprint(selectedAsset)}
               </div>
               <div className="space-y-1.5 pt-1">
                 <div className="text-xs text-sky-700 font-medium">
@@ -1107,14 +1199,9 @@ export default function App() {
                 className="bg-white border border-slate-200 rounded-2xl overflow-hidden flex flex-col justify-between hover:border-slate-300 transition-all"
               >
                 <div>
-                  {/* Image Preview */}
+                  {/* Vector Blueprint Preview (100% Copyright-Safe SVG) */}
                   <div className="aspect-[4/3] bg-slate-100 border-b border-slate-200 overflow-hidden relative">
-                    <img
-                      src={asset.imageUrl}
-                      alt={asset.title}
-                      referrerPolicy="no-referrer"
-                      className="w-full h-full object-contain bg-white p-2"
-                    />
+                    {renderAssetVectorBlueprint(asset)}
                   </div>
 
                   {/* Content */}
