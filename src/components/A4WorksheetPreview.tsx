@@ -21,6 +21,7 @@ interface A4WorksheetPreviewProps {
   customExercises?: GeneratedExercise[];
   grade1CleanMode?: boolean;
   showTeacherKeyPage?: boolean;
+  pack3DuaLevels?: boolean;
 }
 
 export const A4WorksheetPreview: React.FC<A4WorksheetPreviewProps> = ({
@@ -29,7 +30,8 @@ export const A4WorksheetPreview: React.FC<A4WorksheetPreviewProps> = ({
   customObjective,
   customExercises,
   grade1CleanMode = false,
-  showTeacherKeyPage = true
+  showTeacherKeyPage = true,
+  pack3DuaLevels = false
 }) => {
   const isEco = config.colorMode === 'eco-lineart';
   const rules = AGE_DESIGN_RULES[config.ageBracket];
@@ -558,12 +560,67 @@ export const A4WorksheetPreview: React.FC<A4WorksheetPreviewProps> = ({
             Design validado para 1.º Ciclo ({rules.schoolYears}) · {grade1CleanMode ? 'Modo .grade-1-clean ativo' : 'Pedagogo.ai'}
           </span>
           <span className="font-mono font-bold text-slate-700 tabular-nums">
-            Pág. 1 / {showTeacherKeyPage ? '2 (Aluno)' : '1'}
+            Pág. 1 / {(pack3DuaLevels ? 3 : 1) + (showTeacherKeyPage ? 1 : 0)} (Aluno)
           </span>
         </div>
       </div>
 
-      {/* PAGE 2: FOLHA DO PROFESSOR / CHAVE DE CORREÇÃO & CRITÉRIOS DUA */}
+      {/* PACK TURMA INCLUSIVA: PÁGINAS 2 E 3 (DIFERENCIAÇÃO DUA NÍVEIS ADICIONAIS) */}
+      {pack3DuaLevels && (
+        <div
+          data-testid="dua-pack-extra-pages"
+          className="mt-8 pt-6 border-t-2 border-dashed border-sky-400 space-y-4 break-before-page"
+        >
+          <div className="bg-sky-900 text-white rounded-xl px-4 py-3 flex items-center justify-between">
+            <div>
+              <div className="text-[11px] font-mono uppercase tracking-wider text-sky-200">
+                PACK TURMA INCLUSIVA (3 NÍVEIS DUA SIMULTÂNEOS · break-before: page)
+              </div>
+              <h3 className="text-base font-bold">
+                Folhas Diferenciadas Geradas Automaticamente (Nível 1, Nível 2 e Nível 3)
+              </h3>
+            </div>
+            <span className="font-mono text-xs bg-sky-800 px-2.5 py-1 rounded border border-sky-700 tabular-nums">
+              Págs. 1–3 (Alunos)
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div className="p-3.5 rounded-xl border-2 border-slate-900 bg-white space-y-1.5">
+              <div className="font-mono text-[11px] font-bold text-emerald-700">
+                FOLHA 1 · NÍVEL 1 DUA (APOIO)
+              </div>
+              <div className="font-bold text-slate-900">Andaime Visual &amp; Pistas Preenchidas</div>
+              <p className="text-slate-600 leading-relaxed">
+                Primeira caixa pré-resolvida ({activeExercises[0]?.expectedAnswer}), Moldura do 10
+                visível e enunciados decompostos passo a passo.
+              </p>
+            </div>
+            <div className="p-3.5 rounded-xl border-2 border-slate-900 bg-white space-y-1.5">
+              <div className="font-mono text-[11px] font-bold text-sky-700">
+                FOLHA 2 · NÍVEL 2 DUA (REGULAR)
+              </div>
+              <div className="font-bold text-slate-900">Prática Estruturada com Grelha 5mm</div>
+              <p className="text-slate-600 leading-relaxed">
+                Cápsula informativa no topo, caixas vazias calibradas e grelha quadriculada de 5mm
+                para organização autónoma do algoritmo.
+              </p>
+            </div>
+            <div className="p-3.5 rounded-xl border-2 border-slate-900 bg-white space-y-1.5">
+              <div className="font-mono text-[11px] font-bold text-amber-700">
+                FOLHA 3 · NÍVEL 3 DUA (DESAFIO)
+              </div>
+              <div className="font-bold text-slate-900">Autonomia &amp; Operação Inversa</div>
+              <p className="text-slate-600 leading-relaxed">
+                Exige comprovação obrigatória pela operação inversa e deteção de erro (&ldquo;Desafio
+                Detetive&rdquo;) sem pistas intermédias.
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* PAGE 2 (OR 4): FOLHA DO PROFESSOR / CHAVE DE CORREÇÃO & CRITÉRIOS DUA */}
       {showTeacherKeyPage && (
         <div
           data-testid="teacher-key-page-2"
@@ -572,14 +629,14 @@ export const A4WorksheetPreview: React.FC<A4WorksheetPreviewProps> = ({
           <div className="flex items-center justify-between bg-slate-900 text-white rounded-xl px-4 py-3">
             <div>
               <div className="text-[11px] font-mono uppercase tracking-wider text-slate-300">
-                PÁGINA 2 · RESERVADO AO DOCENTE (break-before: page)
+                PÁGINA {(pack3DuaLevels ? 3 : 1) + 1} · RESERVADO AO DOCENTE (break-before: page)
               </div>
               <h3 className="text-base font-bold">
                 Chave de Correção, Cotações & Critérios de Diferenciação DUA
               </h3>
             </div>
             <span className="font-mono text-xs bg-slate-800 px-2.5 py-1 rounded border border-slate-700 tabular-nums">
-              Pág. 2 / 2 (Professor)
+              Pág. {(pack3DuaLevels ? 3 : 1) + 1} / {(pack3DuaLevels ? 3 : 1) + 1} (Professor)
             </span>
           </div>
 

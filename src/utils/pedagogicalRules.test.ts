@@ -6,6 +6,8 @@ import {
   WorksheetConfig
 } from './pedagogicalRules';
 import { EXERCISE_VARIANT_DOMAINS, TEACHER_APP_TECH_STACK } from '../data/exerciseVariantsAndStack';
+import { PB_SAFE_PRIMITIVES_CATALOG } from '../primitives/PbSafePrimitives';
+import { generateStandaloneWorksheetHtml } from './standaloneHtmlExporter';
 
 test('AGE_DESIGN_RULES enforces larger typography and fewer items for 6-7 age group', () => {
   const rules67 = AGE_DESIGN_RULES['6-7'];
@@ -71,3 +73,50 @@ test('EXERCISE_VARIANT_DOMAINS covers 5 domains with all 3 layout archetypes and
   }
   assert.equal(TEACHER_APP_TECH_STACK.length, 4);
 });
+
+test('PB_SAFE_PRIMITIVES_CATALOG provides 8 standalone P&B-safe SVG primitives with #0f172a strokes', () => {
+  assert.equal(PB_SAFE_PRIMITIVES_CATALOG.length, 8);
+  for (const prim of PB_SAFE_PRIMITIVES_CATALOG) {
+    assert.ok(prim.rawSvgCode.includes('<svg'));
+    assert.ok(prim.rawSvgCode.toLowerCase().includes('#0f172a'));
+    assert.ok(prim.reactUsageSnippet.startsWith('<'));
+  }
+});
+
+test('generateStandaloneWorksheetHtml generates 4 A4 pages when pack3DuaLevels and showTeacherKeyPage are enabled', () => {
+  const html = generateStandaloneWorksheetHtml({
+    config: {
+      title: 'Teste Pack 3 Níveis DUA',
+      subject: 'Matemática',
+      ageBracket: '6-7',
+      archetype: 'narrative',
+      duaLevel: '1-apoio',
+      colorMode: 'eco-lineart',
+      fontSizePt: 18,
+      lineSpacing: 1.6,
+      itemsPerPage: 2,
+      includeScratchGrid: false,
+      includeInfoCapsule: true,
+      includeSelfRubric: true,
+      includeCutFoldGuides: false,
+      themeTopic: 'Moldura do 10'
+    },
+    grade1CleanMode: true,
+    showTeacherKeyPage: true,
+    pack3DuaLevels: true,
+    infoCapsuleText: 'Cápsula de teste',
+    objectiveText: 'AE 1.º Ano',
+    exercises: [
+      { number: 1, promptText: 'Quanto é 5 + 2?', visualMechanic: 'ten-frame', expectedAnswer: '7' },
+      { number: 2, promptText: 'Quanto é 10 - 3?', visualMechanic: 'ten-frame', expectedAnswer: '7' }
+    ]
+  });
+
+  assert.ok(html.includes('<!DOCTYPE html>'));
+  assert.ok(html.includes('grade-1-clean'));
+  assert.ok(html.includes('Pág. 1 / 4'));
+  assert.ok(html.includes('Pág. 2 / 4'));
+  assert.ok(html.includes('Pág. 3 / 4'));
+  assert.ok(html.includes('Pág. 4 / 4 (Professor)'));
+});
+

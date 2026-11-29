@@ -16,6 +16,11 @@ import {
 import { INSPIRATION_ASSETS, InspirationAsset } from './data/inspirationsCatalog';
 import { A4WorksheetPreview } from './components/A4WorksheetPreview';
 import { VariantsAndGithubSection } from './components/VariantsAndGithubSection';
+import { PbSafePrimitivesGallery } from './primitives/PbSafePrimitives';
+import {
+  downloadStandaloneHtmlFile,
+  generateStandaloneWorksheetHtml
+} from './utils/standaloneHtmlExporter';
 import {
   Printer,
   CheckCircle2,
@@ -27,7 +32,8 @@ import {
   RotateCcw,
   Sparkles,
   ArrowUpRight,
-  Scissors
+  Scissors,
+  Download
 } from 'lucide-react';
 
 function renderAssetVectorBlueprint(asset: InspirationAsset) {
@@ -136,6 +142,7 @@ export default function App() {
   const [config, setConfig] = useState<WorksheetConfig>(INSPIRATION_ASSETS[0].presetConfig);
   const [grade1CleanMode, setGrade1CleanMode] = useState<boolean>(true);
   const [showTeacherKeyPage, setShowTeacherKeyPage] = useState<boolean>(true);
+  const [pack3DuaLevels, setPack3DuaLevels] = useState<boolean>(false);
 
   // Active Guide Age Tab
   const [guideAgeTab, setGuideAgeTab] = useState<AgeBracket>('6-7');
@@ -195,6 +202,61 @@ export default function App() {
       includeScratchGrid: prev.ageBracket !== '6-7',
       includeSelfRubric: true
     }));
+  };
+
+  const handleExportStandaloneHtml = () => {
+    const defaultExercises = [
+      {
+        number: 1,
+        promptText:
+          config.ageBracket === '6-7'
+            ? 'Observa a Moldura do 10 e os elementos da loja. Conta e escreve a soma total.'
+            : 'Observa a hora de partida e de chegada de cada corredor na pista. Quanto tempo durou cada percurso?',
+        visualMechanic: 'ten-frame',
+        expectedAnswer: config.ageBracket === '6-7' ? '5 + 2 = 7' : '1 h 25 min (85 min)'
+      },
+      {
+        number: 2,
+        promptText:
+          config.ageBracket === '6-7'
+            ? 'Completa a sequência desenhando os símbolos ou dezenas MAB que faltam.'
+            : 'Em cada pirâmide numérica, o bloco de cima é a soma dos dois blocos imediatamente abaixo. Completa os valores em falta.',
+        visualMechanic: 'number-pyramid',
+        expectedAnswer: '4 303 + 4 653 = 8 956'
+      },
+      {
+        number: 3,
+        promptText:
+          config.archetype === 'manipulative'
+            ? 'Recorta a planificação pelo contorno tracejado. Que face ficará oposta à face A?'
+            : 'Um jogo desportivo dura 90 minutos e tem 15 minutos de intervalo. Se começou às 16h30, a que horas terminou?',
+        visualMechanic: 'word-problem',
+        expectedAnswer: '18h15'
+      }
+    ];
+
+    const html = generateStandaloneWorksheetHtml({
+      config,
+      grade1CleanMode,
+      showTeacherKeyPage,
+      pack3DuaLevels,
+      infoCapsuleText:
+        customContent?.infoCapsuleText ||
+        'Lembra-te: lê primeiro o exemplo resolvido na cápsula informativa e regista cada passo com clareza.',
+      objectiveText:
+        customContent?.learningObjective ||
+        'AE 1.º Ciclo · Compreende e resolve situações estruturadas com suporte visual e verificação autónoma.',
+      exercises:
+        customContent?.exercises && customContent.exercises.length > 0
+          ? customContent.exercises
+          : defaultExercises
+    });
+
+    const slug = config.title
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/(^-|-$)/g, '');
+    downloadStandaloneHtmlFile(`ficha-a4-${slug || '1ciclo'}.html`, html);
   };
 
   const handleAdaptWithGemini = async (e: React.FormEvent) => {
@@ -682,14 +744,22 @@ export default function App() {
                 Estúdio de Criação & Auditoria de Fichas (6–10 Anos)
               </h2>
             </div>
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-2.5">
               <button
                 type="button"
                 onClick={handleResetOptimal}
                 className="px-3.5 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-100 transition-colors flex items-center gap-1.5 cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
-                <span>Otimizar Parâmetros para {config.ageBracket} Anos</span>
+                <span>Otimizar ({config.ageBracket} Anos)</span>
+              </button>
+              <button
+                type="button"
+                onClick={handleExportStandaloneHtml}
+                className="px-3.5 py-2 text-xs font-semibold text-white bg-sky-700 hover:bg-sky-800 rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span>Exportar .HTML Autónomo</span>
               </button>
               <button
                 type="button"
@@ -983,6 +1053,15 @@ export default function App() {
                       className="w-4 h-4 accent-sky-700 rounded cursor-pointer"
                     />
                   </label>
+                  <label className="flex items-center justify-between text-xs font-semibold text-sky-900 cursor-pointer">
+                    <span>Pack Turma Inclusiva: Gerar os 3 Níveis DUA num só Documento</span>
+                    <input
+                      type="checkbox"
+                      checked={pack3DuaLevels}
+                      onChange={(e) => setPack3DuaLevels(e.target.checked)}
+                      className="w-4 h-4 accent-sky-700 rounded cursor-pointer"
+                    />
+                  </label>
                 </div>
 
                 {/* Adapt Structure to New Theme (Pedagogo.ai workflow from LEIA_ME.txt) */}
@@ -1123,10 +1202,14 @@ export default function App() {
                 customExercises={customContent?.exercises}
                 grade1CleanMode={grade1CleanMode}
                 showTeacherKeyPage={showTeacherKeyPage}
+                pack3DuaLevels={pack3DuaLevels}
               />
             </div>
           </div>
         </section>
+
+        {/* Section 3.5: Catálogo Copiável de Primitivos SVG P&B-Safe */}
+        <PbSafePrimitivesGallery />
 
         {/* Section 4: Biblioteca de Inspirações Reais Analisadas (Filterable Gallery) */}
         <section id="galeria-inspiracoes" className="space-y-6">

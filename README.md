@@ -38,20 +38,27 @@ Cada domínio curricular (Medição do Tempo, Geometria 3D, Operações & Cálcu
 
 ```text
 layout-fichas/
-├── README.md                          # Documentação técnica e pedagógica (PT-PT)
-├── LICENSE                            # Licenciamento Duplo: MIT (Código) + CC-BY-4.0 (Recursos Pedagógicos)
+├── README.md                                  # Documentação técnica e pedagógica (PT-PT)
+├── LICENSE                                    # Licenciamento Duplo: MIT (Código) + CC-BY-4.0 (Recursos Pedagógicos)
+├── examples/                                  # 3 Fichas HTML autónomas prontas a abrir e imprimir no browser
+│   ├── 01-ficha-1ano-clean-pb.html            # 1.º Ano · Modo .grade-1-clean + Moldura do 10 + Chave Professor
+│   ├── 02-ficha-3ano-editorial-tempo.html     # 3.º Ano · Editorial Estruturado + Grelha 5mm + Chave Professor
+│   └── 03-ficha-4ano-pack-3-niveis-dua.html   # 4.º Ano · Pack Turma Inclusiva (3 Níveis DUA + Chave Professor)
 ├── schemas/
-│   └── primitives.schema.json         # Contrato JSON estrito para os Primitivos SVG e Ficha A4 Dupla
+│   └── primitives.schema.json                 # Contrato JSON estrito para os Primitivos SVG e Ficha A4 Dupla
 ├── src/
+│   ├── primitives/
+│   │   └── PbSafePrimitives.tsx               # Catálogo copiável de 8 Primitivos SVG P&B-Safe (<svg> + <TSX />)
 │   ├── utils/
-│   │   ├── pedagogicalRules.ts        # Regras ergonómicas por idade (6-7, 8-9, 9-10) + Auditoria A4/DUA
-│   │   └── pedagogicalRules.test.ts   # Testes unitários determinísticos (node:test)
+│   │   ├── pedagogicalRules.ts                # Regras ergonómicas por idade (6-7, 8-9, 9-10) + Auditoria A4/DUA
+│   │   ├── standaloneHtmlExporter.ts          # Gerador e exportador 1-clique de fichas .HTML autónomas
+│   │   └── pedagogicalRules.test.ts           # 6 Testes unitários determinísticos (node:test)
 │   ├── data/
-│   │   └── exerciseVariantsAndStack.ts# Matriz das 15 variantes + Stack técnica para app de professores
+│   │   └── exerciseVariantsAndStack.ts        # Matriz das 15 variantes + Stack técnica para app de professores
 │   └── components/
-│       ├── A4WorksheetPreview.tsx     # Motor A4 (Pág. 1 Aluno + Pág. 2 Professor + Modo .grade-1-clean)
-│       └── VariantsAndGithubSection.tsx# Explorador de variantes, exportador Markdown e schemas JSON
-└── server.ts                          # Endpoint Express + @google/genai (Regra Zero Cópia & 3 Níveis DUA)
+│       ├── A4WorksheetPreview.tsx             # Motor A4 (Pág. 1 Aluno + Pack 3 Níveis DUA + Pág. Professor)
+│       └── VariantsAndGithubSection.tsx       # Explorador de variantes, exportador Markdown e schemas JSON
+└── server.ts                                  # Endpoint Express + @google/genai (Regra Zero Cópia & 3 Níveis DUA)
 ```
 
 ---
@@ -59,7 +66,7 @@ layout-fichas/
 ## 3. Auditoria Zero-PII, Chaves API e Direitos de Autor
 
 1. **Zero Chaves no Código**: Nenhuma `GEMINI_API_KEY` está incluída no código-fonte. Configure localmente através de `.env` (baseado em `.env.example`).
-2. **Proteção de Direitos de Autor (`public/assets/aistudio/*.jpg`)**: O ficheiro `.gitignore` está configurado para **excluir imagens `.jpg` de inspiração de terceiros**, garantindo que apenas código original, schemas JSON e primitivos SVG próprios são publicados no GitHub.
+2. **Proteção de Direitos de Autor (`public/assets/aistudio/*.jpg`)**: O ficheiro `.gitignore` está configurado para **excluir imagens `.jpg` e `.png` de inspiração de terceiros**, garantindo que apenas código original, schemas JSON, fichas HTML autónomas e primitivos SVG próprios são publicados no GitHub.
 3. **Zero-PII**: Nenhum dado pessoal de alunos ou docentes é armazenado ou transmitido.
 
 ---
@@ -71,10 +78,12 @@ npm install
 npm run dev
 ```
 
-Para executar os testes unitários do motor de auditoria pedagógica:
+Para executar a suite de testes unitários (regras por idade, auditoria A4, catálogo de primitivos SVG e exportador HTML de 3 níveis DUA) e verificar os tipos TypeScript:
 
 ```bash
-npx tsx --test src/utils/pedagogicalRules.test.ts
+npm test
+npm run lint
+npm run build
 ```
 
 ---
