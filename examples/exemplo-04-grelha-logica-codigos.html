@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portugal: Território, Regiões e Expedição Científica — Ficha A4 (4.º Ano)</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 12mm;
+    }
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    body {
+      margin: 0;
+      padding: 16px;
+      background: #f1f5f9;
+      color: #0f172a;
+      font-family: "Plus Jakarta Sans", "Segoe UI", Roboto, sans-serif;
+      font-size: 12.5pt;
+      line-height: 1.4;
+      font-variant-numeric: tabular-nums;
+    }
+    .a4-sheet {
+      width: 210mm;
+      min-height: 273mm;
+      margin: 0 auto 24px auto;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 12mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .page-break {
+      break-before: page;
+      page-break-before: always;
+    }
+    .sheet-header,
+    .pb-header {
+      border: 2px solid #0f172a;
+      border-radius: 10px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .teacher-header {
+      background: #0f172a;
+      color: #ffffff;
+    }
+    .sheet-header h1 {
+      margin: 2px 0 0 0;
+      font-size: 15pt;
+    }
+    .kicker {
+      font-size: 8.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .meta-badge {
+      font-family: monospace;
+      font-size: 9pt;
+      font-weight: 700;
+      border: 1.5px solid currentColor;
+      border-radius: 6px;
+      padding: 3px 8px;
+      white-space: nowrap;
+    }
+    .student-row {
+      display: flex;
+      gap: 12px;
+      font-size: 10pt;
+      margin-bottom: 8px;
+    }
+    .field-name { flex: 3; display: flex; align-items: flex-end; gap: 6px; }
+    .field-short { flex: 1; display: flex; align-items: flex-end; gap: 6px; }
+    .line-fill { flex: 1; border-bottom: 1.5px solid #0f172a; height: 15px; }
+    .objective-bar {
+      font-size: 9.5pt;
+      background: #f8fafc;
+      border: 1.5px solid #475569;
+      border-radius: 6px;
+      padding: 6px 10px;
+      margin-bottom: 10px;
+    }
+    .exercises-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .exercise-block {
+      border: 2px solid #0f172a;
+      border-radius: 10px;
+      padding: 10px 12px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .exercise-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .exercise-number {
+      width: 24px;
+      height: 24px;
+      border: 2px solid #0f172a;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 10pt;
+      flex-shrink: 0;
+    }
+    .exercise-prompt {
+      margin: 0;
+      font-weight: 700;
+      font-size: 11pt;
+    }
+    /* Associação por códigos [ ] */
+    .code-legend-bar {
+      border: 1.5px solid #0f172a;
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 9.5pt;
+      font-weight: 700;
+      margin-bottom: 8px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .code-items-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px 12px;
+    }
+    .code-item-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 10pt;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .code-answer-box {
+      width: 28px;
+      height: 28px;
+      border: 2px solid #0f172a;
+      border-radius: 5px;
+      flex-shrink: 0;
+      background: #ffffff;
+    }
+    /* Mapa SVG e questões */
+    .svg-primitive-row {
+      margin: 6px 0;
+      display: flex;
+      justify-content: center;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .svg-primitive-row svg {
+      width: 100%;
+      max-width: 152mm;
+      height: auto;
+      display: block;
+    }
+    .sub-questions {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 6px;
+      font-size: 10.5pt;
+      break-before: avoid;
+      page-break-before: avoid;
+    }
+    .inline-answer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .answer-box {
+      min-width: 165px;
+      height: 28px;
+      border: 1.5px solid #0f172a;
+      border-radius: 6px;
+      background: #ffffff;
+      flex-shrink: 0;
+    }
+    /* Grelha lógica dedutiva 3x3 */
+    .clues-box {
+      border: 1.5px dashed #0f172a;
+      border-radius: 8px;
+      padding: 7px 10px;
+      margin-bottom: 8px;
+      font-size: 9.8pt;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .clues-box ul {
+      margin: 4px 0 0 18px;
+      padding: 0;
+    }
+    .logic-grid-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 9.5pt;
+      margin-bottom: 8px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .logic-grid-table th,
+    .logic-grid-table td {
+      border: 1.5px solid #0f172a;
+      padding: 5px 6px;
+      text-align: center;
+    }
+    .logic-grid-table th {
+      background: #f1f5f9;
+      font-weight: 800;
+    }
+    .logic-grid-table td.team-col {
+      text-align: left;
+      font-weight: 700;
+      width: 28%;
+    }
+    .conclusion-lines {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      font-size: 9.2pt;
+      break-before: avoid;
+      page-break-before: avoid;
+    }
+    .conclusion-card {
+      border: 1.5px solid #475569;
+      border-radius: 6px;
+      padding: 5px 8px;
+    }
+    .sheet-footer {
+      border-top: 1.5px solid #475569;
+      padding-top: 8px;
+      margin-top: 10px;
+      font-size: 8.8pt;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .rubric-table {
+      border: 1.5px solid #0f172a;
+      border-radius: 6px;
+      padding: 5px 10px;
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+    .self-check-upside-down {
+      border: 1px dashed #475569;
+      border-radius: 6px;
+      padding: 4px 8px;
+      margin-bottom: 6px;
+      font-size: 8pt;
+      color: #334155;
+      transform: rotate(180deg);
+      text-align: center;
+    }
+    .footer-meta {
+      display: flex;
+      justify-content: space-between;
+      color: #475569;
+    }
+    .teacher-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10pt;
+      margin-top: 12px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .teacher-table th,
+    .teacher-table td {
+      border: 1.5px solid #0f172a;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .teacher-table th {
+      background: #f1f5f9;
+    }
+    .teacher-table tbody tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+    .mono-answer {
+      font-family: monospace;
+      font-weight: 700;
+    }
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .a4-sheet { border: none; margin: 0; width: 100%; min-height: 273mm; padding: 0; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="no-print" style="max-width: 210mm; margin: 0 auto 12px auto; display: flex; justify-content: space-between; align-items: center; background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 8px; font-size: 10pt;">
+    <span><strong>Ficha HTML Autónoma (Layout-Fichas · Exemplo 04)</strong> · Pronta a imprimir em A4 Vertical P&amp;B</span>
+    <button onclick="window.print()" style="background: #fff; color: #0f172a; border: none; padding: 6px 14px; border-radius: 6px; font-weight: 700; cursor: pointer;">Imprimir Agora (Ctrl+P)</button>
+  </div>
+
+  <!-- PÁGINA 1: ALUNO -->
+  <section class="a4-sheet">
+    <div>
+      <header class="sheet-header pb-header">
+        <div>
+          <div class="kicker">Estudo do Meio &amp; Matemática · 4.º Ano (9–10 anos)</div>
+          <h1>Portugal: Território, Regiões e Expedição Científica</h1>
+        </div>
+        <div class="meta-badge">A4 · P&amp;B-Safe · ___ / 100 pts</div>
+      </header>
+
+      <div class="student-row">
+        <div class="field-name"><strong>Nome:</strong> <span class="line-fill"></span></div>
+        <div class="field-short"><strong>Turma:</strong> <span class="line-fill"></span></div>
+        <div class="field-short"><strong>Data:</strong> <span class="line-fill"></span></div>
+      </div>
+
+      <div class="objective-bar">
+        <strong>Objetivo:</strong> Localizar Portugal Continental e as Regiões Autónomas, ler o mapa e resolver um problema com grelha lógica.
+      </div>
+
+      <div class="exercises-list">
+        <!-- EXERCÍCIO 1: ASSOCIAÇÃO POR CÓDIGOS [ ] -->
+        <div class="exercise-block">
+          <div class="exercise-header">
+            <span class="exercise-number">1</span>
+            <p class="exercise-prompt">Associa cada afirmação ao código correto, escrevendo a letra (A, B, C ou D) na quadrícula [ ].</p>
+          </div>
+          <div class="code-legend-bar">
+            A — Portugal Continental &nbsp;|&nbsp; B — Açores &nbsp;|&nbsp; C — Madeira &nbsp;|&nbsp; D — Fronteiras de Portugal
+          </div>
+          <div class="code-items-list">
+            <div class="code-item-row">
+              <div class="code-answer-box" aria-label="Código afirmação 1"></div>
+              <span>Arquipélago formado por 9 ilhas vulcânicas no Oceano Atlântico.</span>
+            </div>
+            <div class="code-item-row">
+              <div class="code-answer-box" aria-label="Código afirmação 2"></div>
+              <span>Território na Península Ibérica onde se situam Lisboa e Faro.</span>
+            </div>
+            <div class="code-item-row">
+              <div class="code-answer-box" aria-label="Código afirmação 3"></div>
+              <span>Arquipélago constituído pela Madeira, Porto Santo, Desertas e Selvagens.</span>
+            </div>
+            <div class="code-item-row">
+              <div class="code-answer-box" aria-label="Código afirmação 4"></div>
+              <span>A Norte e a Este confina com Espanha; a Oeste e a Sul com o Atlântico.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- EXERCÍCIO 2: MAPA DE PORTUGAL SVG P&B-SAFE -->
+        <div class="exercise-block">
+          <div class="exercise-header">
+            <span class="exercise-number">2</span>
+            <p class="exercise-prompt">Observa o mapa de Portugal (Continente, Regiões Autónomas e fronteiras) e responde às alíneas.</p>
+          </div>
+          <div class="svg-primitive-row">
+            <svg viewBox="0 0 680 420" width="680" height="420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mapa vetorial de Portugal: Continente, Açores e Madeira">
+              <defs>
+                <pattern id="hatch-pt-comp" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <rect width="8" height="8" fill="#f1f5f9"/>
+                  <line x1="0" y1="0" x2="0" y2="8" stroke="#0f172a" stroke-width="1.8"/>
+                </pattern>
+              </defs>
+              <rect x="1" y="1" width="678" height="418" rx="12" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+              <text x="340" y="25" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" fill="#0f172a">PORTUGAL: CONTINENTE, AÇORES E MADEIRA</text>
+              <g data-step="1">
+                <rect x="16" y="42" width="180" height="156" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="1.3"/>
+                <g fill="#ffffff" stroke="#0f172a" stroke-width="1.4">
+                  <circle cx="42" cy="96" r="3.5"/><circle cx="46" cy="108" r="2.5"/>
+                  <circle cx="88" cy="110" r="4.5"/><circle cx="102" cy="116" r="5.5"/>
+                  <circle cx="105" cy="102" r="4"/><circle cx="108" cy="90" r="3.2"/><circle cx="124" cy="98" r="5"/>
+                  <circle cx="154" cy="134" r="9"/><circle cx="174" cy="154" r="3.5"/>
+                </g>
+                <rect x="16" y="212" width="180" height="162" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="1.3"/>
+                <ellipse cx="86" cy="294" rx="22" ry="9" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+                <circle cx="138" cy="264" r="6" fill="#ffffff" stroke="#0f172a" stroke-width="1.4"/>
+                <polygon points="118,312 126,315 123,328 116,322" fill="#ffffff" stroke="#0f172a" stroke-width="1.1"/>
+                <rect x="206" y="42" width="256" height="332" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="1.3"/>
+                <path d="M 294,54 L 318,48 L 352,46 L 382,56 L 392,74 L 372,102 L 360,126 L 365,162 L 368,200 L 348,228 L 362,256 L 356,286 L 342,312 L 336,334 L 354,344 L 348,360 L 320,362 L 290,372 L 268,370 L 274,352 L 284,332 L 278,302 L 266,274 L 250,264 L 266,250 L 252,238 L 268,202 L 282,164 L 286,120 L 284,82 Z" fill="#ffffff" stroke="#0f172a" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M 274,352 L 286,342 L 338,339 L 354,344 L 348,360 L 320,362 L 290,372 L 268,370 Z" fill="url(#hatch-pt-comp)" stroke="#0f172a" stroke-width="2" stroke-linejoin="round"/>
+                <g aria-hidden="true">
+                  <circle cx="246" cy="86" r="16" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+                  <polygon points="246,72 242,86 246,82" fill="#0f172a"/>
+                  <polygon points="246,72 250,86 246,82" fill="#ffffff" stroke="#0f172a" stroke-width="0.9"/>
+                  <line x1="246" y1="72" x2="246" y2="100" stroke="#0f172a" stroke-width="1"/>
+                  <line x1="232" y1="86" x2="260" y2="86" stroke="#0f172a" stroke-width="1"/>
+                  <text x="246" y="66" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="800" fill="#0f172a">N</text>
+                  <text x="246" y="112" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="#475569">S</text>
+                  <text x="269" y="89" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="#475569">E</text>
+                  <text x="223" y="89" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="#475569">O</text>
+                </g>
+                <text x="106" y="60" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="800" fill="#0f172a">ARQUIPÉLAGO DOS AÇORES</text>
+                <text x="106" y="182" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" fill="#475569">9 ilhas (Atlântico Norte)</text>
+                <text x="106" y="236" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="800" fill="#0f172a">ARQUIPÉLAGO DA MADEIRA</text>
+                <text x="86" y="318" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="700" fill="#0f172a">Madeira</text>
+                <text x="140" y="252" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="#0f172a">Porto Santo</text>
+                <text x="324" y="156" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="800" fill="#0f172a">PORTUGAL</text>
+                <text x="324" y="170" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="#0f172a">CONTINENTAL</text>
+                <circle cx="268" cy="250" r="3.5" fill="#0f172a"/><text x="294" y="253" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="800" fill="#0f172a">Lisboa</text>
+                <circle cx="318" cy="361" r="3.5" fill="#0f172a"/><text x="366" y="368" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="800" fill="#0f172a">Faro (Algarve)</text>
+                <text x="424" y="198" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="800" letter-spacing="2" fill="#475569">ESPANHA</text>
+                <text x="234" y="206" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="#475569" transform="rotate(-90 234 206)">OCEANO ATLÂNTICO</text>
+                <rect x="478" y="42" width="186" height="332" rx="10" fill="#ffffff" stroke="#0f172a" stroke-width="1.3"/>
+                <text x="571" y="64" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="800" fill="#0f172a">ELEMENTOS DO MAPA</text>
+                <line x1="492" y1="74" x2="650" y2="74" stroke="#cbd5e1" stroke-width="1"/>
+                <text x="492" y="96" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="800" fill="#0f172a">1. Portugal Continental</text>
+                <text x="492" y="112" font-family="system-ui, -apple-system, sans-serif" font-size="8.8" fill="#475569">Península Ibérica (Europa)</text>
+                <text x="492" y="142" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="800" fill="#0f172a">2. Regiões Autónomas</text>
+                <text x="492" y="158" font-family="system-ui, -apple-system, sans-serif" font-size="8.8" fill="#475569">Açores e Madeira (em caixas)</text>
+                <text x="492" y="188" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="800" fill="#0f172a">3. Fronteiras Naturais</text>
+                <text x="492" y="204" font-family="system-ui, -apple-system, sans-serif" font-size="8.8" fill="#475569">• Norte e Este: Espanha</text>
+                <text x="492" y="220" font-family="system-ui, -apple-system, sans-serif" font-size="8.8" fill="#475569">• Oeste e Sul: Oceano Atlântico</text>
+                <rect x="492" y="246" width="16" height="12" fill="url(#hatch-pt-comp)" stroke="#0f172a" stroke-width="1.3"/>
+                <text x="514" y="256" font-family="system-ui, -apple-system, sans-serif" font-size="9.2" font-weight="800" fill="#0f172a">Região do Algarve</text>
+              </g>
+              <text x="664" y="410" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="8" fill="#475569">Base vetorial simplificada · CAOP / DGT (1.º Ciclo)</text>
+            </svg>
+          </div>
+          <div class="sub-questions">
+            <div class="inline-answer-row">
+              <span><strong>a)</strong> Escreve o nome do país vizinho situado a Este de Portugal Continental:</span>
+              <div class="answer-box"></div>
+            </div>
+            <div class="inline-answer-row">
+              <span><strong>b)</strong> Numa expedição, a equipa percorreu 125 km, 180 km e 95 km. Quantos km percorreu ao todo?</span>
+              <div class="answer-box"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- EXERCÍCIO 3: GRELHA LÓGICA 3x3 -->
+        <div class="exercise-block">
+          <div class="exercise-header">
+            <span class="exercise-number">3</span>
+            <p class="exercise-prompt">Usa a grelha lógica (marca ✓ ou ✗) para descobrir onde esteve cada equipa e que temperatura registou.</p>
+          </div>
+          <div class="clues-box">
+            <strong>Pistas da Expedição:</strong>
+            <ul>
+              <li>A <strong>Equipa B (Farol)</strong> não esteve na Serra da Estrela nem registou 19 °C.</li>
+              <li>A equipa da <strong>Serra da Estrela</strong> registou a temperatura mais baixa (<strong>6 °C</strong>) e foi a <strong>Equipa C (Caravela)</strong>.</li>
+              <li>Na <strong>Ria Formosa</strong> registou-se a temperatura mais elevada (<strong>19 °C</strong>).</li>
+            </ul>
+          </div>
+          <table class="logic-grid-table">
+            <thead>
+              <tr>
+                <th>Equipa</th>
+                <th>Ria Formosa</th>
+                <th>Serra da Estrela</th>
+                <th>Lagoa Sete Cidades</th>
+                <th>6 °C</th>
+                <th>14 °C</th>
+                <th>19 °C</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="team-col">Equipa A (Bússola)</td>
+                <td></td><td></td><td></td><td></td><td></td><td></td>
+              </tr>
+              <tr>
+                <td class="team-col">Equipa B (Farol)</td>
+                <td></td><td></td><td></td><td></td><td></td><td></td>
+              </tr>
+              <tr>
+                <td class="team-col">Equipa C (Caravela)</td>
+                <td></td><td></td><td></td><td></td><td></td><td></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="conclusion-lines">
+            <div class="conclusion-card"><strong>Equipa A:</strong> _______________ · ____ °C</div>
+            <div class="conclusion-card"><strong>Equipa B:</strong> _______________ · ____ °C</div>
+            <div class="conclusion-card"><strong>Equipa C:</strong> _______________ · ____ °C</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="sheet-footer">
+      <div class="rubric-table">
+        <span><strong>Autoavaliação:</strong> Confirmei os códigos, o mapa e todas as pistas da grelha lógica.</span>
+        <span>( ) Consegui só &nbsp; ( ) Com ajuda &nbsp; ( ) Tive dúvida</span>
+      </div>
+      <div class="self-check-upside-down">
+        <strong>Autocorreção Rápida:</strong> Ex. 1: B · A · C · D | Ex. 2: a) Espanha · b) 400 km | Ex. 3: A–Ria Formosa (19 °C) · B–Lagoa das Sete Cidades (14 °C) · C–Serra da Estrela (6 °C)
+      </div>
+      <div class="footer-meta">
+        <span>Layout-Fichas · Pedagogo.ai (CC-BY-4.0) · Exemplo 04 P&amp;B-Safe</span>
+        <strong>Pág. 1 / 2 (Aluno · 4.º Ano)</strong>
+      </div>
+    </footer>
+  </section>
+
+  <!-- PÁGINA 2: PROFESSOR -->
+  <section class="a4-sheet page-break">
+    <div>
+      <header class="sheet-header pb-header teacher-header">
+        <div>
+          <div class="kicker">RESERVADO AO DOCENTE · CHAVE DE CORREÇÃO E CRITÉRIOS</div>
+          <h1>Guia do Professor · Portugal: Território, Regiões e Expedição Científica</h1>
+        </div>
+        <div class="meta-badge">Pág. 2 / 2</div>
+      </header>
+
+      <div class="objective-bar">
+        <strong>Aprendizagens Essenciais (AE 4.º Ano · Estudo do Meio &amp; Matemática):</strong> Localiza Portugal no continente europeu e reconhece as fronteiras naturais e as Regiões Autónomas; resolve problemas de adição de três parcelas e problemas de dedução lógica.
+      </div>
+
+      <table class="teacher-table">
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Solução / Chave Exata</th>
+            <th>Critério de Correção &amp; Diferenciação DUA</th>
+            <th>Cotação</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Exercício 1</strong><br/>Associação [ ]</td>
+            <td class="mono-answer">[B] Açores<br/>[A] Portugal Continental<br/>[C] Madeira<br/>[D] Fronteiras</td>
+            <td>Atribuir 7,5 pts por cada quadrícula correta. Em N1 (DUA), incentivar o aluno a riscar cada letra na barra de legenda após utilizá-la.</td>
+            <td><strong>30 pts</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Exercício 2</strong><br/>Mapa + Cálculo</td>
+            <td class="mono-answer">a) Espanha<br/>b) 125 + 180 + 95 = 400 km</td>
+            <td>10 pts pela identificação da fronteira a Este; 20 pts pelo cálculo completo com unidade (aceitar cálculo vertical ou decomposição `125 + 95 = 220; 220 + 180 = 400`).</td>
+            <td><strong>30 pts</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Exercício 3</strong><br/>Grelha Lógica 3×3</td>
+            <td class="mono-answer">A (Bússola) → Ria Formosa → 19 °C<br/>B (Farol) → Lagoa das Sete Cidades → 14 °C<br/>C (Caravela) → Serra da Estrela → 6 °C</td>
+            <td>10 pts pelo preenchimento consistente da grelha (`✓`/`✗`) e 10 pts por cada linha de conclusão certa.</td>
+            <td><strong>40 pts</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <footer class="sheet-footer">
+      <div class="footer-meta">
+        <span>Gerado por Layout-Fichas · Motor A4 P&amp;B-Safe (MIT / CC-BY-4.0)</span>
+        <strong>Pág. 2 / 2 (Professor · Total: 100 pts)</strong>
+      </div>
+    </footer>
+  </section>
+</body>
+</html>

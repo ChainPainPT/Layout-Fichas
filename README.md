@@ -35,10 +35,12 @@ pedagogo-layout-fichas/
 ├── README.md                                  # Documentação principal do projeto (PT-PT)
 ├── LICENSE                                    # Licenciamento Duplo: MIT (Código) + CC-BY-4.0 (Recursos)
 ├── .env.example                               # Exemplo de variáveis de ambiente (sem chaves secretas)
-├── examples/                                  # 3 Fichas HTML autónomas prontas a abrir e imprimir no navegador
+├── examples/                                  # 5 Fichas HTML autónomas prontas a abrir e imprimir no navegador
 │   ├── 01-ficha-1ano-clean-pb.html            # 1.º Ano · Modo .grade-1-clean + Moldura do 10 + Chave Professor
 │   ├── 02-ficha-3ano-editorial-tempo.html     # 3.º Ano · Editorial Estruturado + Grelha 5mm + Chave Professor
-│   └── 03-ficha-4ano-pack-3-niveis-dua.html   # 4.º Ano · Pack Turma Inclusiva (3 Níveis DUA + Chave Professor)
+│   ├── 03-ficha-4ano-pack-3-niveis-dua.html   # 4.º Ano · Pack Turma Inclusiva (3 Níveis DUA + Chave Professor)
+│   ├── exemplo-04-grelha-logica-codigos.html  # 4.º Ano · Associação por Códigos [ ] + Mapa Portugal SVG + Grelha Lógica 3×3
+│   └── exemplo-05-cloze-dua-verbos.html       # 3.º/4.º Ano · Cloze + Banco de Palavras P&B + Verbos (.cmd-verb-hl) + Feedback 3 Passos
 ├── schemas/
 │   └── primitives.schema.json                 # Contrato JSON estrito entre o motor IA, os SVGs e a folha A4
 ├── src/

@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>O Ciclo da Água: Texto com Lacunas (Cloze) e Verbos de Comando — Ficha A4 (3.º/4.º Ano)</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 12mm;
+    }
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    body {
+      margin: 0;
+      padding: 16px;
+      background: #f1f5f9;
+      color: #0f172a;
+      font-family: "Plus Jakarta Sans", "Segoe UI", Roboto, sans-serif;
+      font-size: 12.5pt;
+      line-height: 1.45;
+      font-variant-numeric: tabular-nums;
+    }
+    .a4-sheet {
+      width: 210mm;
+      min-height: 273mm;
+      margin: 0 auto 24px auto;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 12mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .page-break {
+      break-before: page;
+      page-break-before: always;
+    }
+    .sheet-header,
+    .pb-header {
+      border: 2px solid #0f172a;
+      border-radius: 10px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .teacher-header {
+      background: #0f172a;
+      color: #ffffff;
+    }
+    .sheet-header h1 {
+      margin: 2px 0 0 0;
+      font-size: 15pt;
+    }
+    .kicker {
+      font-size: 8.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .meta-badge {
+      font-family: monospace;
+      font-size: 9pt;
+      font-weight: 700;
+      border: 1.5px solid currentColor;
+      border-radius: 6px;
+      padding: 3px 8px;
+      white-space: nowrap;
+    }
+    .student-row {
+      display: flex;
+      gap: 12px;
+      font-size: 10pt;
+      margin-bottom: 8px;
+    }
+    .field-name { flex: 3; display: flex; align-items: flex-end; gap: 6px; }
+    .field-short { flex: 1; display: flex; align-items: flex-end; gap: 6px; }
+    .line-fill { flex: 1; border-bottom: 1.5px solid #0f172a; height: 15px; }
+    .objective-bar {
+      font-size: 9.5pt;
+      background: #f8fafc;
+      border: 1.5px solid #475569;
+      border-radius: 6px;
+      padding: 6px 10px;
+      margin-bottom: 10px;
+    }
+    /* Realce automático de verbos de comando (P&B-safe) */
+    .cmd-verb-hl {
+      font-weight: 800;
+      background: #f1f5f9;
+      border-bottom: 2px solid #0f172a;
+      padding: 0 3px;
+      border-radius: 2px;
+    }
+    .exercises-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .exercise-block {
+      border: 2px solid #0f172a;
+      border-radius: 10px;
+      padding: 11px 13px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .exercise-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .exercise-number {
+      width: 24px;
+      height: 24px;
+      border: 2px solid #0f172a;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 10pt;
+      flex-shrink: 0;
+    }
+    .exercise-prompt {
+      margin: 0;
+      font-weight: 700;
+      font-size: 11pt;
+    }
+    /* Banco de palavras em pílulas P&B-safe */
+    .word-bank-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      border: 1.5px solid #0f172a;
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 7px 10px;
+      margin-bottom: 10px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .word-bank-label {
+      font-size: 9.5pt;
+      font-weight: 800;
+      margin-right: 4px;
+    }
+    .word-pill {
+      display: inline-block;
+      border: 1.5px solid #0f172a;
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 10pt;
+      font-weight: 700;
+    }
+    .cloze-paragraph {
+      margin: 0;
+      font-size: 11pt;
+      line-height: 1.85;
+      text-align: left;
+    }
+    .cloze-blank {
+      display: inline-block;
+      min-width: 115px;
+      border-bottom: 1.5px solid #0f172a;
+      text-align: center;
+      font-weight: 700;
+      font-size: 9.5pt;
+      color: #475569;
+      padding: 0 4px;
+    }
+    .answer-ruling {
+      margin-top: 6px;
+      break-before: avoid;
+      page-break-before: avoid;
+    }
+    .answer-line {
+      height: 22px;
+      border-bottom: 1.5px solid #0f172a;
+      margin-bottom: 4px;
+    }
+    .grammar-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10pt;
+      margin-top: 8px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .grammar-table th,
+    .grammar-table td {
+      border: 1.5px solid #0f172a;
+      padding: 6px 10px;
+      text-align: center;
+    }
+    .grammar-table th {
+      background: #f1f5f9;
+      font-weight: 800;
+    }
+    .svg-primitive-row {
+      margin: 6px 0;
+      display: flex;
+      justify-content: center;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .svg-primitive-row svg {
+      width: 100%;
+      max-width: 162mm;
+      height: auto;
+      display: block;
+    }
+    .inline-answer-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 6px;
+      font-size: 10.5pt;
+      break-before: avoid;
+      page-break-before: avoid;
+    }
+    .answer-box-inline {
+      flex: 1;
+      height: 28px;
+      border: 1.5px solid #0f172a;
+      border-radius: 6px;
+    }
+    .sheet-footer {
+      border-top: 1.5px solid #475569;
+      padding-top: 8px;
+      margin-top: 10px;
+      font-size: 8.8pt;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .rubric-table {
+      border: 1.5px solid #0f172a;
+      border-radius: 6px;
+      padding: 5px 10px;
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+    .self-check-upside-down {
+      border: 1px dashed #475569;
+      border-radius: 6px;
+      padding: 4px 8px;
+      margin-bottom: 6px;
+      font-size: 8pt;
+      color: #334155;
+      transform: rotate(180deg);
+      text-align: center;
+    }
+    .footer-meta {
+      display: flex;
+      justify-content: space-between;
+      color: #475569;
+    }
+    .teacher-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10pt;
+      margin-top: 12px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .teacher-table th,
+    .teacher-table td {
+      border: 1.5px solid #0f172a;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .teacher-table th {
+      background: #f1f5f9;
+    }
+    .teacher-table tbody tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+    .mono-answer {
+      font-family: monospace;
+      font-weight: 700;
+    }
+    .feedback-3-steps {
+      margin-top: 16px;
+      border: 2px solid #0f172a;
+      border-radius: 10px;
+      padding: 12px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .feedback-3-steps h2 {
+      margin: 0 0 10px 0;
+      font-size: 11.5pt;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .feedback-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .feedback-card {
+      border: 1.5px solid #475569;
+      border-radius: 8px;
+      padding: 9px 10px;
+      background: #ffffff;
+      font-size: 9.5pt;
+      line-height: 1.4;
+    }
+    .feedback-card h3 {
+      margin: 0 0 5px 0;
+      font-size: 9.8pt;
+      border-bottom: 1.5px solid #0f172a;
+      padding-bottom: 4px;
+    }
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .a4-sheet { border: none; margin: 0; width: 100%; min-height: 273mm; padding: 0; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="no-print" style="max-width: 210mm; margin: 0 auto 12px auto; display: flex; justify-content: space-between; align-items: center; background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 8px; font-size: 10pt;">
+    <span><strong>Ficha HTML Autónoma (Layout-Fichas · Exemplo 05)</strong> · Pronta a imprimir em A4 Vertical P&amp;B</span>
+    <button onclick="window.print()" style="background: #fff; color: #0f172a; border: none; padding: 6px 14px; border-radius: 6px; font-weight: 700; cursor: pointer;">Imprimir Agora (Ctrl+P)</button>
+  </div>
+
+  <!-- PÁGINA 1: ALUNO -->
+  <section class="a4-sheet">
+    <div>
+      <header class="sheet-header pb-header">
+        <div>
+          <div class="kicker">Português &amp; Literacia Científica · 3.º / 4.º Ano (8–10 anos)</div>
+          <h1>O Ciclo da Água: Texto com Lacunas (Cloze) e Verbos de Comando</h1>
+        </div>
+        <div class="meta-badge">A4 · DUA · ___ / 100 pts</div>
+      </header>
+
+      <div class="student-row">
+        <div class="field-name"><strong>Nome:</strong> <span class="line-fill"></span></div>
+        <div class="field-short"><strong>Turma:</strong> <span class="line-fill"></span></div>
+        <div class="field-short"><strong>Data:</strong> <span class="line-fill"></span></div>
+      </div>
+
+      <div class="objective-bar">
+        <strong>Objetivo:</strong> Compreender o ciclo da água, usar o banco de palavras em contexto e identificar nomes e verbos de ação.
+      </div>
+
+      <div class="exercises-list">
+        <!-- EXERCÍCIO 1: CLOZE + BANCO DE PALAVRAS -->
+        <div class="exercise-block">
+          <div class="exercise-header">
+            <span class="exercise-number">1</span>
+            <p class="exercise-prompt"><span class="cmd-verb-hl">Lê</span> atentamente o texto e <span class="cmd-verb-hl">completa</span> as lacunas com as palavras do banco.</p>
+          </div>
+          <div class="word-bank-row" aria-label="Banco de palavras">
+            <span class="word-bank-label">Banco de palavras:</span>
+            <span class="word-pill">evaporação</span>
+            <span class="word-pill">condensação</span>
+            <span class="word-pill">nuvens</span>
+            <span class="word-pill">precipitação</span>
+            <span class="word-pill">infiltração</span>
+            <span class="word-pill">oceanos</span>
+          </div>
+          <p class="cloze-paragraph">
+            O calor do Sol aquece a água dos rios e dos <span class="cloze-blank">(1) ____________</span>.
+            A água líquida transforma-se em vapor e sobe para a atmosfera: este fenómeno chama-se <span class="cloze-blank">(2) ____________</span>.
+            Nas camadas mais frias do ar, o vapor arrefece e volta ao estado líquido, num processo chamado <span class="cloze-blank">(3) ____________</span>.
+            As gotículas juntam-se no céu e formam as <span class="cloze-blank">(4) ____________</span>.
+            Quando ficam pesadas, caem sob a forma de chuva, granizo ou neve, o que se designa por <span class="cloze-blank">(5) ____________</span>.
+            Parte dessa água entra no solo e alimenta os lençóis subterrâneos através da <span class="cloze-blank">(6) ____________</span>.
+          </p>
+        </div>
+
+        <!-- EXERCÍCIO 2: COMPREENSÃO E GRAMÁTICA COM REALCE DUA -->
+        <div class="exercise-block">
+          <div class="exercise-header">
+            <span class="exercise-number">2</span>
+            <p class="exercise-prompt"><span class="cmd-verb-hl">Observa</span> as expressões do texto, <span class="cmd-verb-hl">identifica</span> os fenómenos e <span class="cmd-verb-hl">sublinha</span> as palavras-chave antes de responder.</p>
+          </div>
+          <p style="margin: 0 0 4px 0; font-size: 10.5pt;">
+            <strong>a)</strong> <span class="cmd-verb-hl">Explica</span>, por palavras tuas, o que faz o vapor de água transformar-se em gotículas no céu.
+          </p>
+          <div class="answer-ruling">
+            <div class="answer-line"></div>
+            <div class="answer-line"></div>
+          </div>
+          <p style="margin: 8px 0 4px 0; font-size: 10.5pt;">
+            <strong>b)</strong> <span class="cmd-verb-hl">Classifica</span> estas quatro palavras do texto preenchendo a tabela: <em>chuva · aquece · solo · arrefece</em>.
+          </p>
+          <table class="grammar-table">
+            <thead>
+              <tr>
+                <th>Nomes (substantivos)</th>
+                <th>Verbos (ações ou processos)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="height: 30px;"></td>
+                <td style="height: 30px;"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- EXERCÍCIO 3: ESQUEMA VETORIAL P&B-SAFE -->
+        <div class="exercise-block">
+          <div class="exercise-header">
+            <span class="exercise-number">3</span>
+            <p class="exercise-prompt"><span class="cmd-verb-hl">Verifica</span> a sequência das 4 etapas e <span class="cmd-verb-hl">regista</span> o nome científico dos passos 2 e 4.</p>
+          </div>
+          <div class="svg-primitive-row">
+            <svg viewBox="0 0 600 112" width="600" height="112" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Esquema sequencial do ciclo da água em 4 passos">
+              <rect x="6" y="18" width="124" height="72" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+              <text x="68" y="45" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#0f172a">1. Aquecimento</text>
+              <text x="68" y="65" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#475569">Sol aquece rios</text>
+              <line x1="132" y1="54" x2="152" y2="54" stroke="#0f172a" stroke-width="2"/>
+              <polygon points="152,49 162,54 152,59" fill="#0f172a"/>
+
+              <rect x="164" y="18" width="124" height="72" rx="8" fill="#f8fafc" stroke="#0f172a" stroke-width="1.8" stroke-dasharray="4 3"/>
+              <text x="226" y="45" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#0f172a">2. Vapor sobe</text>
+              <text x="226" y="65" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#475569">________________</text>
+              <line x1="290" y1="54" x2="310" y2="54" stroke="#0f172a" stroke-width="2"/>
+              <polygon points="310,49 320,54 310,59" fill="#0f172a"/>
+
+              <rect x="322" y="18" width="124" height="72" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+              <text x="384" y="45" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#0f172a">3. Arrefecimento</text>
+              <text x="384" y="65" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#475569">Forma nuvens</text>
+              <line x1="448" y1="54" x2="468" y2="54" stroke="#0f172a" stroke-width="2"/>
+              <polygon points="468,49 478,54 468,59" fill="#0f172a"/>
+
+              <rect x="480" y="18" width="114" height="72" rx="8" fill="#f8fafc" stroke="#0f172a" stroke-width="1.8" stroke-dasharray="4 3"/>
+              <text x="537" y="45" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#0f172a">4. Retorno ao solo</text>
+              <text x="537" y="65" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#475569">________________</text>
+            </svg>
+          </div>
+          <div class="inline-answer-row">
+            <span><strong>Passo 2:</strong></span>
+            <div class="answer-box-inline"></div>
+            <span><strong>Passo 4:</strong></span>
+            <div class="answer-box-inline"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="sheet-footer">
+      <div class="rubric-table">
+        <span><strong>Autoavaliação:</strong> Li cada verbo sublinhado e revi todas as lacunas no texto final.</span>
+        <span>( ) Consegui só &nbsp; ( ) Com ajuda &nbsp; ( ) Tive dúvida</span>
+      </div>
+      <div class="self-check-upside-down">
+        <strong>Autocorreção Rápida (Cloze):</strong> 1: oceanos · 2: evaporação · 3: condensação · 4: nuvens · 5: precipitação · 6: infiltração
+      </div>
+      <div class="footer-meta">
+        <span>Layout-Fichas · Pedagogo.ai (CC-BY-4.0) · Exemplo 05 P&amp;B-Safe</span>
+        <strong>Pág. 1 / 2 (Aluno · 3.º/4.º Ano)</strong>
+      </div>
+    </footer>
+  </section>
+
+  <!-- PÁGINA 2: CHAVE DE CORREÇÃO + FEEDBACK EM 3 PASSOS -->
+  <section class="a4-sheet page-break">
+    <div>
+      <header class="sheet-header pb-header teacher-header">
+        <div>
+          <div class="kicker">RESERVADO AO DOCENTE · CHAVE DE CORREÇÃO E FEEDBACK FORMATIVO</div>
+          <h1>Guia do Professor · O Ciclo da Água (Cloze &amp; Verbos de Comando)</h1>
+        </div>
+        <div class="meta-badge">Pág. 2 / 2</div>
+      </header>
+
+      <div class="objective-bar">
+        <strong>Aprendizagens Essenciais (Português &amp; Estudo do Meio · 3.º/4.º Ano):</strong> Compreende textos expositivos curtos, mobiliza vocabulário científico específico, distingue nomes de verbos e reconhece o ciclo da água na natureza.
+      </div>
+
+      <table class="teacher-table">
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Solução / Chave Exata</th>
+            <th>Critério de Correção</th>
+            <th>Cotação</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Exercício 1</strong><br/>Cloze (6 lacunas)</td>
+            <td class="mono-answer">(1) oceanos · (2) evaporação · (3) condensação · (4) nuvens · (5) precipitação · (6) infiltração</td>
+            <td>Atribuir 8 pts por cada lacuna correta e ortograficamente fiel ao banco de palavras.</td>
+            <td><strong>48 pts</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Exercício 2</strong><br/>Compreensão &amp; Gramática</td>
+            <td class="mono-answer">a) O arrefecimento do vapor nas camadas altas e frias.<br/>b) Nomes: chuva, solo · Verbos: aquece, arrefece</td>
+            <td>16 pts pela explicação científica clara em a); 4 pts por cada palavra bem classificada em b).</td>
+            <td><strong>32 pts</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Exercício 3</strong><br/>Esquema Vetorial</td>
+            <td class="mono-answer">Passo 2: evaporação<br/>Passo 4: precipitação / infiltração</td>
+            <td>10 pts por etapa correta (no Passo 4 aceitar «precipitação» ou «infiltração» se coerente com o retorno ao solo).</td>
+            <td><strong>20 pts</strong></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="feedback-3-steps">
+        <h2>Feedback Formativo em 3 Passos (DUA / Autorregulação)</h2>
+        <div class="feedback-grid">
+          <div class="feedback-card">
+            <h3>1. Validar o acerto</h3>
+            Confirmar primeiro as lacunas bem integradas no texto e a correspondência entre os verbos de comando destacados (<em>Lê</em>, <em>completa</em>, <em>classifica</em>) e a resposta dada.
+          </div>
+          <div class="feedback-card">
+            <h3>2. Diagnosticar o erro típico</h3>
+            Verificar se houve troca entre <em>evaporação</em> (líquido → vapor) e <em>condensação</em> (vapor → líquido) ou confusão entre <em>nomes</em> e <em>verbos</em> na tabela gramatical.
+          </div>
+          <div class="feedback-card">
+            <h3>3. Ação de remediação DUA</h3>
+            <strong>N1:</strong> Riscar cada pílula já usada e usar o esquema de setas.<br/>
+            <strong>N2:</strong> Reler a frase completa em voz baixa.<br/>
+            <strong>N3:</strong> Escrever 1 frase extra sobre poupança de água.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="sheet-footer">
+      <div class="footer-meta">
+        <span>Gerado por Layout-Fichas · Motor A4 P&amp;B-Safe (MIT / CC-BY-4.0)</span>
+        <strong>Pág. 2 / 2 (Professor · Total: 100 pts)</strong>
+      </div>
+    </footer>
+  </section>
+</body>
+</html>
