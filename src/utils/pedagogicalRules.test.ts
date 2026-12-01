@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import {
   AGE_DESIGN_RULES,
   evaluateWorksheetDesign,
@@ -118,5 +119,51 @@ test('generateStandaloneWorksheetHtml generates 4 A4 pages when pack3DuaLevels a
   assert.ok(html.includes('Pág. 2 / 4'));
   assert.ok(html.includes('Pág. 3 / 4'));
   assert.ok(html.includes('Pág. 4 / 4 (Professor)'));
+  assert.ok(html.includes('@bottom-center'));
+  assert.ok(html.includes('__layoutFichasPrintBalanced'));
+});
+
+test('generateStandaloneWorksheetHtml suporta cabeçalho oficial EB da Lejana e rótulos 1.º Ano em maiúsculas', () => {
+  const html = generateStandaloneWorksheetHtml({
+    config: {
+      title: 'Ficha de Avaliação — Dados e Probabilidades',
+      subject: 'Matemática',
+      ageBracket: '6-7',
+      archetype: 'editorial',
+      duaLevel: '2-regular',
+      colorMode: 'eco-lineart',
+      fontSizePt: 14,
+      lineSpacing: 1.5,
+      itemsPerPage: 2,
+      includeScratchGrid: false,
+      includeInfoCapsule: false,
+      includeSelfRubric: true,
+      includeCutFoldGuides: false,
+      themeTopic: 'Dados e Probabilidades'
+    },
+    grade1CleanMode: true,
+    showTeacherKeyPage: false,
+    pack3DuaLevels: false,
+    useOfficialSchoolHeader: true,
+    schoolPeriod: '1.º Período',
+    infoCapsuleText: '',
+    objectiveText: 'AE 1.º Ano — Dados e Probabilidades',
+    exercises: [
+      { number: 1, promptText: 'Conta os traços de 5 em 5.', visualMechanic: 'tally', expectedAnswer: '7' },
+      { number: 2, promptText: 'Indica a fruta mais votada.', visualMechanic: 'dotplot', expectedAnswer: 'Banana' }
+    ]
+  });
+
+  assert.ok(html.includes('EB da Lejana'));
+  assert.ok(html.includes('1.º Período'));
+  assert.ok(html.includes('NOME:'));
+  assert.ok(html.includes('Observações:'));
+});
+
+test('examples/06-dados-probabilidades-doodle-ink.html existe com @bottom-center e zero graus/transferidor', () => {
+  const ex06 = fs.readFileSync('examples/06-dados-probabilidades-doodle-ink.html', 'utf8');
+  assert.ok(ex06.includes('@bottom-center'));
+  assert.ok(ex06.includes('Dados e Probabilidades'));
+  assert.ok(!/[°]/.test(ex06), 'Exemplo 06 não pode usar símbolo de graus (°) no 1.º Ciclo');
 });
 

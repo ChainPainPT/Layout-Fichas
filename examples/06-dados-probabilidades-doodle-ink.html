@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exemplo 06 · Dados e Probabilidades + Cartão Doodle Ink (A4 P&amp;B)</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 12mm 13mm 16mm 13mm;
+      @bottom-center {
+        content: "Página " counter(page) " / " counter(pages);
+        font-family: 'Segoe UI', Arial, sans-serif;
+        font-size: 8.5pt;
+        color: #475569;
+      }
+    }
+    * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body {
+      margin: 0;
+      padding: 16px;
+      background: #f1f5f9;
+      color: #0f172a;
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 10.5pt;
+      line-height: 1.42;
+      font-variant-numeric: tabular-nums;
+    }
+    .a4-sheet {
+      width: 210mm;
+      min-height: 271mm;
+      margin: 0 auto 20px auto;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 12mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .page-break { break-before: page; page-break-before: always; }
+    .aepr-header {
+      border-bottom: 2px solid #0f172a;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+    .aepr-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 9.5pt;
+    }
+    .aepr-title {
+      text-align: center;
+      font-size: 12.5pt;
+      font-weight: 800;
+      margin: 4px 0 6px;
+    }
+    .aepr-row {
+      display: flex;
+      gap: 12px;
+      font-size: 9.5pt;
+      margin-top: 4px;
+    }
+    .aepr-grow { flex: 1; display: flex; gap: 6px; align-items: baseline; }
+    .aepr-line { flex: 1; border-bottom: 1px solid #475569; height: 1em; }
+    .exercise-card {
+      border: 1.5px solid #0f172a;
+      border-radius: 8px;
+      padding: 9px 12px;
+      margin-bottom: 10px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .exercise-card h2 {
+      margin: 0 0 6px;
+      font-size: 10.5pt;
+    }
+    .svg-box { text-align: center; margin-top: 6px; }
+    .svg-box svg { max-width: 100%; height: auto; }
+    .sheet-footer {
+      border-top: 1px solid #cbd5e1;
+      padding-top: 6px;
+      font-size: 8.5pt;
+      color: #475569;
+      display: flex;
+      justify-content: space-between;
+    }
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .a4-sheet { border: none; margin: 0; width: 100%; min-height: 267mm; padding: 0; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="no-print" style="max-width:210mm;margin:0 auto 12px auto;display:flex;justify-content:space-between;align-items:center;background:#0f172a;color:#fff;padding:10px 14px;border-radius:8px;font-size:10pt;">
+    <span><strong>Exemplo 06 · Layout-Fichas</strong> · Dados e Probabilidades (AE + PASEO) &amp; Doodle Ink P&amp;B</span>
+    <button onclick="window.print()" style="background:#fff;color:#0f172a;border:none;padding:6px 12px;border-radius:6px;font-weight:700;cursor:pointer;">Imprimir A4</button>
+  </div>
+
+  <section class="a4-sheet">
+    <div>
+      <header class="aepr-header">
+        <div class="aepr-top">
+          <span><strong>EB da Lejana</strong> · Agrupamento de Escolas Pinheiro e Rosa</span>
+          <span>ANO LETIVO 2026/2027 · 1.º Período</span>
+        </div>
+        <div class="aepr-title">Ficha de Trabalho — Dados e Probabilidades (3.º / 4.º Ano)</div>
+        <div class="aepr-row">
+          <div class="aepr-grow"><strong>Nome:</strong><span class="aepr-line"></span></div>
+          <div style="width:90px;display:flex;gap:6px;"><strong>Turma:</strong><span class="aepr-line"></span></div>
+          <div style="width:120px;display:flex;gap:6px;"><strong>Data:</strong><span class="aepr-line"></span></div>
+        </div>
+        <div class="aepr-row">
+          <span><strong>Classificação:</strong> ☐ Insuf. &nbsp; ☐ Suf. &nbsp; ☐ Bom &nbsp; ☐ Muito Bom</span>
+          <div class="aepr-grow"><strong>Observações:</strong><span class="aepr-line"></span></div>
+        </div>
+      </header>
+
+      <article class="exercise-card">
+        <h2>1. Tabela de Contagem (traços de 5 em 5) — Fruta Preferida na Turma</h2>
+        <div class="svg-box">
+          <svg viewBox="0 0 540 164" width="100%" style="max-width:520px" xmlns="http://www.w3.org/2000/svg">
+            <rect x="1" y="1" width="538" height="162" rx="8" fill="#fff" stroke="#0f172a" stroke-width="1.4"/>
+            <text x="14" y="21" font-size="11.5" font-weight="800" fill="#0f172a">Fruta Preferida · Contagem (5 em 5)</text>
+            <rect x="12" y="30" width="140" height="24" fill="#f1f5f9" stroke="#0f172a"/>
+            <text x="20" y="46" font-size="10.5" font-weight="800" fill="#0f172a">Categoria</text>
+            <rect x="152" y="30" width="260" height="24" fill="#f1f5f9" stroke="#0f172a"/>
+            <text x="282" y="46" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">Traços de Contagem</text>
+            <rect x="412" y="30" width="116" height="24" fill="#f1f5f9" stroke="#0f172a"/>
+            <text x="470" y="46" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">Frequência</text>
+            <rect x="12" y="54" width="140" height="32" fill="#fff" stroke="#cbd5e1"/>
+            <text x="20" y="74" font-size="10.5" font-weight="700">Maçã</text>
+            <rect x="152" y="54" width="260" height="32" fill="#fff" stroke="#cbd5e1"/>
+            <line x1="168" y1="62" x2="168" y2="78" stroke="#0f172a" stroke-width="1.8"/><line x1="173" y1="62" x2="173" y2="78" stroke="#0f172a" stroke-width="1.8"/><line x1="178" y1="62" x2="178" y2="78" stroke="#0f172a" stroke-width="1.8"/><line x1="183" y1="62" x2="183" y2="78" stroke="#0f172a" stroke-width="1.8"/><line x1="165" y1="76" x2="186" y2="64" stroke="#0f172a" stroke-width="1.8"/>
+            <line x1="200" y1="62" x2="200" y2="78" stroke="#0f172a" stroke-width="1.8"/><line x1="205" y1="62" x2="205" y2="78" stroke="#0f172a" stroke-width="1.8"/>
+            <rect x="412" y="54" width="116" height="32" fill="#fff" stroke="#cbd5e1"/>
+            <rect x="438" y="60" width="64" height="20" rx="4" fill="#fff" stroke="#0f172a" stroke-dasharray="3 3"/>
+            <rect x="12" y="86" width="140" height="32" fill="#f8fafc" stroke="#cbd5e1"/>
+            <text x="20" y="106" font-size="10.5" font-weight="700">Banana</text>
+            <rect x="152" y="86" width="260" height="32" fill="#f8fafc" stroke="#cbd5e1"/>
+            <line x1="168" y1="94" x2="168" y2="110" stroke="#0f172a" stroke-width="1.8"/><line x1="173" y1="94" x2="173" y2="110" stroke="#0f172a" stroke-width="1.8"/><line x1="178" y1="94" x2="178" y2="110" stroke="#0f172a" stroke-width="1.8"/><line x1="183" y1="94" x2="183" y2="110" stroke="#0f172a" stroke-width="1.8"/><line x1="165" y1="108" x2="186" y2="96" stroke="#0f172a" stroke-width="1.8"/>
+            <line x1="200" y1="94" x2="200" y2="110" stroke="#0f172a" stroke-width="1.8"/><line x1="205" y1="94" x2="205" y2="110" stroke="#0f172a" stroke-width="1.8"/><line x1="210" y1="94" x2="210" y2="110" stroke="#0f172a" stroke-width="1.8"/><line x1="215" y1="94" x2="215" y2="110" stroke="#0f172a" stroke-width="1.8"/><line x1="197" y1="108" x2="218" y2="96" stroke="#0f172a" stroke-width="1.8"/>
+            <line x1="232" y1="94" x2="232" y2="110" stroke="#0f172a" stroke-width="1.8"/><line x1="237" y1="94" x2="237" y2="110" stroke="#0f172a" stroke-width="1.8"/>
+            <rect x="412" y="86" width="116" height="32" fill="#f8fafc" stroke="#cbd5e1"/>
+            <rect x="438" y="92" width="64" height="20" rx="4" fill="#fff" stroke="#0f172a" stroke-dasharray="3 3"/>
+            <rect x="12" y="118" width="400" height="30" fill="#f1f5f9" stroke="#0f172a"/>
+            <text x="402" y="137" text-anchor="end" font-size="10.5" font-weight="800">TOTAL</text>
+            <rect x="412" y="118" width="116" height="30" fill="#f1f5f9" stroke="#0f172a"/>
+            <rect x="438" y="123" width="64" height="20" rx="4" fill="#fff" stroke="#0f172a" stroke-dasharray="3 3"/>
+          </svg>
+        </div>
+      </article>
+
+      <article class="exercise-card">
+        <h2>2. Gráfico de Barras Duplas (P&amp;B) — Clubes Escolares (Rapazes vs. Raparigas)</h2>
+        <div class="svg-box">
+          <svg viewBox="0 0 540 205" width="100%" style="max-width:520px" xmlns="http://www.w3.org/2000/svg">
+            <defs><pattern id="ex06-hatch" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#fff"/><line x1="0" y1="0" x2="0" y2="6" stroke="#0f172a" stroke-width="2"/></pattern></defs>
+            <rect x="1" y="1" width="538" height="203" rx="8" fill="#fff" stroke="#0f172a" stroke-width="1.4"/>
+            <text x="14" y="20" font-size="11.5" font-weight="800" fill="#0f172a">Clubes Escolares · Escala: 5 em 5</text>
+            <rect x="14" y="28" width="12" height="10" fill="#1e293b" stroke="#0f172a"/><text x="30" y="37" font-size="10" font-weight="700">Rapazes</text>
+            <rect x="106" y="28" width="12" height="10" fill="url(#ex06-hatch)" stroke="#0f172a"/><text x="122" y="37" font-size="10" font-weight="700">Raparigas</text>
+            <line x1="48" y1="48" x2="48" y2="170" stroke="#0f172a" stroke-width="1.6"/>
+            <line x1="48" y1="170" x2="516" y2="170" stroke="#0f172a" stroke-width="1.6"/>
+            <line x1="48" y1="109" x2="516" y2="109" stroke="#cbd5e1" stroke-dasharray="3 3"/><text x="40" y="113" text-anchor="end" font-size="10" font-weight="700">10</text>
+            <line x1="48" y1="48" x2="516" y2="48" stroke="#cbd5e1" stroke-dasharray="3 3"/><text x="40" y="52" text-anchor="end" font-size="10" font-weight="700">20</text>
+            <rect x="108" y="96" width="24" height="74" fill="#1e293b" stroke="#0f172a"/><rect x="136" y="72" width="24" height="98" fill="url(#ex06-hatch)" stroke="#0f172a"/>
+            <text x="134" y="188" text-anchor="middle" font-size="10.5" font-weight="700">Leitura</text>
+            <rect x="258" y="84" width="24" height="86" fill="#1e293b" stroke="#0f172a"/><rect x="286" y="109" width="24" height="61" fill="url(#ex06-hatch)" stroke="#0f172a"/>
+            <text x="284" y="188" text-anchor="middle" font-size="10.5" font-weight="700">Robótica</text>
+            <rect x="408" y="121" width="24" height="49" fill="#1e293b" stroke="#0f172a"/><rect x="436" y="84" width="24" height="86" fill="url(#ex06-hatch)" stroke="#0f172a"/>
+            <text x="434" y="188" text-anchor="middle" font-size="10.5" font-weight="700">Música</text>
+          </svg>
+        </div>
+      </article>
+
+      <article class="exercise-card">
+        <h2>3. Gráfico Circular (Leitura Visual) &amp; Desafio Doodle Ink</h2>
+        <p style="margin:0 0 6px;">Observa as fatias do transporte para a escola (A pé: 12, Autocarro: 6, Carro: 4, Bicicleta: 2) sem usar transferidor e indica a opção mais frequente.</p>
+        <div class="svg-box">
+          <svg viewBox="0 0 540 130" width="100%" style="max-width:520px" xmlns="http://www.w3.org/2000/svg">
+            <defs><pattern id="pie-h" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#fff"/><line x1="0" y1="0" x2="0" y2="6" stroke="#0f172a" stroke-width="2"/></pattern></defs>
+            <path d="M 80 65 L 80 15 A 50 50 0 0 1 80 115 Z" fill="#1e293b" stroke="#0f172a" stroke-width="1.5"/>
+            <path d="M 80 65 L 80 115 A 50 50 0 0 1 30 65 Z" fill="url(#pie-h)" stroke="#0f172a" stroke-width="1.5"/>
+            <path d="M 80 65 L 30 65 A 50 50 0 0 1 55 21.7 Z" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.5"/>
+            <path d="M 80 65 L 55 21.7 A 50 50 0 0 1 80 15 Z" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+            <rect x="160" y="20" width="368" height="92" rx="4" fill="#fff" stroke="#0f172a" stroke-width="1.8" stroke-dasharray="6 2"/>
+            <text x="174" y="42" font-size="11" font-weight="800" fill="#0f172a">Registo Doodle Ink: A minha conclusão</text>
+            <line x1="174" y1="68" x2="512" y2="68" stroke="#64748b"/>
+            <line x1="174" y1="94" x2="512" y2="94" stroke="#64748b"/>
+          </svg>
+        </div>
+      </article>
+    </div>
+
+    <footer class="sheet-footer">
+      <span>Layout-Fichas · Dados e Probabilidades (AE + PASEO)</span>
+      <span>Leitura visual P&amp;B-safe (sem ângulos/transferidor)</span>
+    </footer>
+  </section>
+</body>
+</html>
